@@ -30,7 +30,7 @@ export default function PhoneScreenshot({
   if (wide) {
     return (
       <figure className={`mx-auto w-full max-w-[280px] sm:max-w-[320px] ${className}`}>
-        <div className="overflow-hidden rounded-2xl border-2 border-accent/30 bg-[#061A10] p-1.5 shadow-[0_16px_36px_rgba(0,0,0,0.4)]">
+        <div className="overflow-hidden rounded-2xl border-2 border-accent/30 bg-[#0b0b0d] p-1.5 shadow-[0_16px_36px_rgba(0,0,0,0.4)]">
           <div className="overflow-hidden rounded-xl bg-black">
             <Image
               src={src}
@@ -66,7 +66,7 @@ export default function PhoneScreenshot({
           <span className="phone-frame__camera" />
         </div>
         <div
-          className={`phone-frame__screen ${contain ? "flex aspect-[9/16] items-center justify-center bg-[#0E7A36]" : ""}`}
+          className={`phone-frame__screen ${contain ? "flex aspect-[9/16] items-center justify-center bg-[#1a1a1e]" : ""}`}
         >
           <Image
             src={src}

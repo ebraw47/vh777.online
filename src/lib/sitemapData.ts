@@ -1,5 +1,7 @@
-export const SITE_URL = "https://jeeto804app.com";
-export const LAST_MODIFIED = "2026-12-06";
+import { BLOG_POSTS } from "@/content/blogs";
+
+export const SITE_URL = "https://betaa-app.com.pk";
+export const LAST_MODIFIED = "2026-12-13";
 
 export const SITEMAP_XML_HEADERS = {
   "Content-Type": "application/xml; charset=utf-8",
@@ -20,55 +22,91 @@ export type SitemapPage = {
   images?: SitemapImage[];
 };
 
+const HOME_IMAGES: SitemapImage[] = [
+  {
+    path: "/assets/betaa-game-hero-logo.webp",
+    title: "BetAA Game hero logo",
+    caption: "BetAA Game official logo for betaa-app.com.pk",
+  },
+  {
+    path: "/assets/betaa-game-header-logo.webp",
+    title: "BetAA Game header logo",
+    caption: "BetAA Game transparent header logo used in site navigation",
+  },
+  {
+    path: "/assets/betaa-game-home-lobby.webp",
+    title: "BetAA Game lobby",
+    caption: "BetAA Game home lobby with Hot, Slot, Fishing and Cards categories",
+  },
+  {
+    path: "/assets/betaa-game-login.webp",
+    title: "BetAA Game login page",
+    caption: "BetAA Game Android login screen",
+  },
+  {
+    path: "/assets/betaa-game-register.webp",
+    title: "BetAA Game registration page",
+    caption: "BetAA Game Android registration screen",
+  },
+  {
+    path: "/assets/betaa-game-online-deposit.webp",
+    title: "BetAA Game online deposit",
+    caption: "BetAA Game online deposit funding options screen",
+  },
+  {
+    path: "/assets/betaa-game-crypto-deposit.webp",
+    title: "BetAA Game crypto deposit",
+    caption: "BetAA Game crypto-style deposit channel screen",
+  },
+  {
+    path: "/assets/betaa-game-request-withdrawal.webp",
+    title: "BetAA Game withdrawal request",
+    caption: "BetAA Game request withdrawal screen",
+  },
+  {
+    path: "/assets/betaa-game-free-draw-bonus.webp",
+    title: "BetAA Game free draw bonus",
+    caption: "BetAA Game free draw bonus promotional screen",
+  },
+  {
+    path: "/assets/betaa-game-premium-payment-service.webp",
+    title: "BetAA Game premium payment service",
+    caption: "BetAA Game NO Wallet premium payment exclusive rewards promo",
+  },
+  {
+    path: "/feature/og-image.webp",
+    title: "BetAA Game Open Graph image",
+    caption: "BetAA Game social share image for betaa-app.com.pk",
+  },
+];
+
 export const SITEMAP_PAGES: SitemapPage[] = [
   {
     path: "/",
     lastModified: LAST_MODIFIED,
     changeFrequency: "daily",
     priority: 1,
+    images: HOME_IMAGES,
+  },
+  {
+    path: "/blog",
+    lastModified: LAST_MODIFIED,
+    changeFrequency: "weekly",
+    priority: 0.8,
+  },
+  ...BLOG_POSTS.map((post) => ({
+    path: `/blog/${post.slug}`,
+    lastModified: post.dateModified,
+    changeFrequency: "weekly" as const,
+    priority: 0.7,
     images: [
       {
-        path: "/assets/jeeto804-hero-logo.webp",
-        title: "JEETO804 hero logo",
-        caption: "JEETO804 official 512x512 WebP logo for jeeto804app.com",
-      },
-      {
-        path: "/assets/jeeto804-header-logo.webp",
-        title: "JEETO804 header logo",
-        caption: "JEETO804 transparent header logo used in site navigation",
-      },
-      {
-        path: "/assets/jeeto804-game-main-menu.webp",
-        title: "JEETO804 game lobby",
-        caption: "JEETO804 main menu with game category sidebar",
-      },
-      {
-        path: "/assets/jeeto804-game-login.webp",
-        title: "JEETO804 login page",
-        caption: "JEETO804 Android login screen",
-      },
-      {
-        path: "/assets/jeeto804-game-registration.webp",
-        title: "JEETO804 registration page",
-        caption: "JEETO804 Android registration screen",
-      },
-      {
-        path: "/assets/jeeto804-game-deposit-online.webp",
-        title: "JEETO804 online deposit",
-        caption: "JEETO804 online deposit funding options screen",
-      },
-      {
-        path: "/assets/jeeto804-game-request-withdrawal.webp",
-        title: "JEETO804 withdrawal request",
-        caption: "JEETO804 request withdrawal screen",
-      },
-      {
-        path: "/feature/og-image.webp",
-        title: "JEETO804 Open Graph image",
-        caption: "JEETO804 social share banner for jeeto804app.com",
+        path: post.heroImage,
+        title: post.title,
+        caption: post.heroAlt,
       },
     ],
-  },
+  })),
   {
     path: "/privacy",
     lastModified: LAST_MODIFIED,

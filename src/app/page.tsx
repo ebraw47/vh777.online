@@ -1,14 +1,18 @@
 import Image from "next/image";
+import Link from "next/link";
 import Script from "next/script";
 import type { Metadata } from "next";
 import DownloadButton from "@/components/DownloadButton";
 import FAQAccordion from "@/components/FAQAccordion";
 import PhoneScreenshot from "@/components/PhoneScreenshot";
 import ScreenshotGallery from "@/components/ScreenshotGallery";
+import { BLOG_POSTS } from "@/content/blogs";
 import {
+  ABOUT_PARAGRAPHS,
   APK_DETAILS,
   AUTH_SCREENSHOTS,
   BRAND,
+  BRAND_SHORT,
   DEPOSIT_STEPS,
   DOWNLOAD_STEPS,
   FAQS,
@@ -17,7 +21,9 @@ import {
   HOME_META,
   INSTALL_NOTES,
   LOGIN_STEPS,
+  PAYMENT_PROMO,
   REGISTER_STEPS,
+  SITE_DOMAIN,
   SITE_URL,
   SYSTEM_REQUIREMENTS,
   WALLET_SCREENSHOTS,
@@ -35,9 +41,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: `${SITE_URL}/feature/og-image.webp`,
-        width: 1200,
-        height: 675,
-        alt: "JEETO804 APK download hero banner",
+        width: 1024,
+        height: 1024,
+        alt: "BetAA Game APK download hero branding",
       },
     ],
   },
@@ -71,7 +77,7 @@ export default function Home() {
     },
     primaryImageOfPage: {
       "@type": "ImageObject",
-      url: `${SITE_URL}/assets/jeeto804-hero-banner.webp`,
+      url: `${SITE_URL}/assets/betaa-game-hero-logo.webp`,
     },
   };
 
@@ -95,19 +101,22 @@ export default function Home() {
       >
         <div className="container mx-auto grid items-center gap-10 px-4 md:grid-cols-2 md:gap-12 md:px-8">
           <div className="order-1 text-center md:text-left">
-            <p className="section-eyebrow mb-4">JEETO804 Android Game</p>
+            <p className="section-eyebrow mb-4">BetAA Android Game · Pakistan</p>
 
             <h1 className="font-display text-4xl font-extrabold tracking-tight md:text-5xl lg:text-6xl">
-              <span className="jeeto-wordmark">
-                <span className="jeeto-wordmark__name">JEETO</span>
-                <span className="jeeto-wordmark__num">804</span>
+              <span className="betaa-wordmark">
+                <span className="betaa-wordmark__bet">Bet</span>
+                <span className="betaa-wordmark__aa">AA</span>
+              </span>
+              <span className="mt-2 block text-2xl font-bold text-white md:text-3xl lg:text-4xl">
+                Game APK Download
               </span>
             </h1>
 
             <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-gray-200 md:mx-0 md:text-lg">
-              Download the JEETO804 APK and open a mobile game hub built around slots,
-              cards, fishing, live rooms and invite rewards — with login and registration
-              ready on Android.
+              Download the BetAA Game APK and open a mobile game hub built around Hot,
+              slots, fishing, cards and invite rewards — with login, registration,
+              deposit and withdrawal tools ready on Android.
             </p>
 
             <div className="mt-7 flex flex-col items-center gap-4 sm:flex-row md:justify-start">
@@ -133,16 +142,15 @@ export default function Home() {
           </div>
 
           <div className="order-2 flex justify-center">
-            <div className="relative w-full max-w-[240px] sm:max-w-[280px] md:max-w-[300px]">
+            <div className="betaa-float relative w-full max-w-[240px] sm:max-w-[280px] md:max-w-[300px]">
               <div className="overflow-hidden rounded-[2rem] border-[3px] border-accent/45 bg-secondary/40 p-1.5 shadow-[0_18px_40px_rgba(0,0,0,0.4)] ring-1 ring-white/10">
                 <Image
-                  src="/assets/jeeto804-hero-logo.webp"
-                  alt="JEETO804 512x512 logo for jeeto804app.com"
-                  title="JEETO804 Logo"
-                  width={512}
-                  height={512}
+                  src="/assets/betaa-game-hero-logo.webp"
+                  alt={`${BRAND} logo for ${SITE_DOMAIN}`}
+                  title={`${BRAND} Logo`}
+                  width={1024}
+                  height={1024}
                   priority
-                  quality={92}
                   className="h-auto w-full rounded-[1.55rem] object-cover"
                   sizes="(max-width: 640px) 240px, (max-width: 768px) 280px, 300px"
                 />
@@ -158,48 +166,33 @@ export default function Home() {
           <div>
             <p className="section-eyebrow">About the app</p>
             <h2 className="mt-4 font-display text-3xl font-bold md:text-4xl">
-              About JEETO804
+              About {BRAND}
             </h2>
             <div className="mt-5 space-y-4 text-base leading-relaxed text-gray-300">
-              <p>
-                JEETO804 is an Android game application centered on a dark-green lobby
-                and a clear category sidebar. From the main menu you can browse Hot, Mini
-                Games, Slot, Cards, Fishing, Live, Sports and Lottery rooms without
-                leaving the app shell.
-              </p>
-              <p>
-                Account access is handled through phone-based registration and login,
-                with password or code options and Google quick login on the auth screens.
-                Inside the app you will also find daily missions, invite and lucky-draw
-                tools, deposit channels, withdrawal controls and a message center for
-                support and platform notices.
-              </p>
-              <p>
-                This site is dedicated exclusively to the JEETO804 APK experience —
-                verified screenshots, download guidance and install help — without
-                unrelated game directories or casino promo clutter.
-              </p>
+              {ABOUT_PARAGRAPHS.map((paragraph) => (
+                <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+              ))}
             </div>
           </div>
           <div className="grid grid-cols-2 gap-4">
             <PhoneScreenshot
               {...{
-                src: "/assets/jeeto804-game-main-menu.webp",
-                alt: "JEETO804 main menu lobby with game category sidebar",
+                src: "/assets/betaa-game-home-lobby.webp",
+                alt: "BetAA Game home lobby with Hot, Slot, Fishing and Cards categories",
                 title: "Game Lobby",
-                width: 924,
-                height: 1336,
+                width: 595,
+                height: 1024,
               }}
               className="max-w-none"
               caption
             />
             <PhoneScreenshot
               {...{
-                src: "/assets/jeeto804-game-7-day-brotherhood-streak.webp",
-                alt: "JEETO804 7-day brotherhood streak reward tracker screen",
-                title: "7-Day Streak",
-                width: 808,
-                height: 1394,
+                src: "/assets/betaa-game-free-draw-bonus.webp",
+                alt: "BetAA Game free draw bonus promotional screen",
+                title: "Free Draw Bonus",
+                width: 608,
+                height: 1024,
               }}
               className="mt-8 max-w-none"
               caption
@@ -209,17 +202,20 @@ export default function Home() {
       </section>
 
       {/* C. Screenshots */}
-      <section id="screenshots" className="scroll-mt-24 border-y border-accent/10 bg-black/10 py-16 md:py-20">
+      <section
+        id="screenshots"
+        className="scroll-mt-24 border-y border-accent/10 bg-black/10 py-16 md:py-20"
+      >
         <div className="container mx-auto px-4 md:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <p className="section-eyebrow">Real app screens</p>
             <h2 className="mt-4 font-display text-3xl font-bold md:text-4xl">
-              JEETO804 Game Screenshots
+              {BRAND} Screenshots
             </h2>
             <p className="mt-3 text-gray-300">
-              Browse lobby, mission, invite and bonus screens from the JEETO804 Android
-              app. Deposit, withdrawal, login and register screens appear with their
-              matching guides below.
+              Browse lobby, free-draw bonus, message center and registration-success
+              screens from the BetAA Android app. Deposit, withdrawal, login and
+              register screens appear with their matching guides below.
             </p>
           </div>
           <div className="mt-10">
@@ -234,10 +230,10 @@ export default function Home() {
           <div className="mx-auto max-w-2xl text-center">
             <p className="section-eyebrow">Account access</p>
             <h2 className="mt-4 font-display text-3xl font-bold md:text-4xl">
-              JEETO804 Login and Registration
+              {BRAND} Login and Registration
             </h2>
             <p className="mt-3 text-gray-300">
-              Each guide sits beside the real JEETO804 auth screenshot so you can follow
+              Each guide sits beside the real BetAA auth screenshot so you can follow
               the same fields shown in the app.
             </p>
           </div>
@@ -250,12 +246,12 @@ export default function Home() {
               <PhoneScreenshot {...AUTH_SCREENSHOTS.login} caption />
               <div>
                 <h3 className="font-display text-2xl font-bold text-accent">
-                  JEETO804 Login Page
+                  {BRAND} Login Page
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-gray-300 md:text-base">
-                  The login screen lets you sign in with a phone number using password
-                  login or code login, remember credentials, open customer service or
-                  forgot-password help, and use Google quick login.
+                  The login screen lets you sign in with the phone number used at
+                  registration, enter your password, and open recovery or support help
+                  when access fails.
                 </p>
                 <ol className="mt-6 space-y-3 text-sm text-gray-200">
                   {LOGIN_STEPS.map((step, i) => (
@@ -267,6 +263,12 @@ export default function Home() {
                     </li>
                   ))}
                 </ol>
+                <Link
+                  href="/blog/how-to-login-betaa-game"
+                  className="mt-5 inline-block text-sm font-semibold text-accent underline-offset-4 hover:underline"
+                >
+                  Full BetAA login guide →
+                </Link>
               </div>
             </article>
 
@@ -276,12 +278,12 @@ export default function Home() {
             >
               <div className="order-2 md:order-1">
                 <h3 className="font-display text-2xl font-bold text-accent">
-                  JEETO804 Registration Page
+                  {BRAND} Registration Page
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-gray-300 md:text-base">
-                  Registration collects a phone number, password or code option, optional
-                  referral code, and an 18+ user-agreement confirmation before creating
-                  the account.
+                  Registration collects a phone number, password, optional referral
+                  code, and an 18+ user-agreement confirmation before creating the
+                  account.
                 </p>
                 <ol className="mt-6 space-y-3 text-sm text-gray-200">
                   {REGISTER_STEPS.map((step, i) => (
@@ -293,6 +295,12 @@ export default function Home() {
                     </li>
                   ))}
                 </ol>
+                <Link
+                  href="/blog/how-to-register-on-betaa-game"
+                  className="mt-5 inline-block text-sm font-semibold text-accent underline-offset-4 hover:underline"
+                >
+                  Full BetAA register guide →
+                </Link>
               </div>
               <div className="order-1 md:order-2">
                 <PhoneScreenshot {...AUTH_SCREENSHOTS.register} caption />
@@ -302,17 +310,21 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Deposit & Withdrawal with matching screenshots */}
-      <section id="wallet" className="scroll-mt-24 border-y border-accent/10 bg-black/10 py-16 md:py-20">
+      {/* Deposit & Withdrawal */}
+      <section
+        id="wallet"
+        className="scroll-mt-24 border-y border-accent/10 bg-black/10 py-16 md:py-20"
+      >
         <div className="container mx-auto px-4 md:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <p className="section-eyebrow">Wallet tools</p>
             <h2 className="mt-4 font-display text-3xl font-bold md:text-4xl">
-              JEETO804 Deposit and Withdrawal
+              {BRAND} Deposit and Withdrawal
             </h2>
             <p className="mt-3 text-gray-300">
-              Funding and cash-out screens from the app are shown next to the steps they
-              support.
+              Funding and cash-out screens from the app are shown next to the steps
+              they support — the same intents users search when looking for betaa
+              deposit and withdrawal help.
             </p>
           </div>
 
@@ -327,12 +339,12 @@ export default function Home() {
               </div>
               <div>
                 <h3 className="font-display text-2xl font-bold text-accent">
-                  How to Deposit in JEETO804
+                  How to Deposit in {BRAND}
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-gray-300 md:text-base">
                   The deposit flow shows online funding routes and crypto-style top-up
-                  options inside JEETO804. Always match the amount and receiving details
-                  shown on screen before you send funds.
+                  options inside BetAA Game. Always match the amount and receiving
+                  details shown on screen before you send funds.
                 </p>
                 <ol className="mt-6 space-y-3 text-sm text-gray-200">
                   {DEPOSIT_STEPS.map((step, i) => (
@@ -344,6 +356,12 @@ export default function Home() {
                     </li>
                   ))}
                 </ol>
+                <Link
+                  href="/blog/how-to-deposit-betaa-game"
+                  className="mt-5 inline-block text-sm font-semibold text-accent underline-offset-4 hover:underline"
+                >
+                  Full BetAA deposit guide →
+                </Link>
               </div>
             </article>
 
@@ -353,12 +371,12 @@ export default function Home() {
             >
               <div className="order-2 md:order-1">
                 <h3 className="font-display text-2xl font-bold text-accent">
-                  How to Withdraw from JEETO804
+                  How to Withdraw from {BRAND}
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-gray-300 md:text-base">
                   Withdrawal tools cover receiving-account binding, withdrawal password
-                  setup and the request-withdrawal form. Finish security details first so
-                  cash-out requests are less likely to stall.
+                  setup and the request-withdrawal form. Finish security details first
+                  so cash-out requests are less likely to stall.
                 </p>
                 <ol className="mt-6 space-y-3 text-sm text-gray-200">
                   {WITHDRAW_STEPS.map((step, i) => (
@@ -370,14 +388,61 @@ export default function Home() {
                     </li>
                   ))}
                 </ol>
+                <Link
+                  href="/blog/betaa-game-withdrawal-guide"
+                  className="mt-5 inline-block text-sm font-semibold text-accent underline-offset-4 hover:underline"
+                >
+                  Full BetAA withdrawal guide →
+                </Link>
               </div>
               <div className="order-1 flex flex-col gap-5 sm:flex-row sm:flex-wrap md:order-2 md:flex-col">
-                <PhoneScreenshot {...WALLET_SCREENSHOTS.receivingAccount} caption wide />
+                <PhoneScreenshot {...WALLET_SCREENSHOTS.receivingAccount} caption />
                 <PhoneScreenshot {...WALLET_SCREENSHOTS.withdrawPassword} caption />
-                <PhoneScreenshot {...WALLET_SCREENSHOTS.withdrawRequest} caption wide />
+                <PhoneScreenshot {...WALLET_SCREENSHOTS.withdrawRequest} caption />
               </div>
             </article>
           </div>
+        </div>
+      </section>
+
+      {/* Premium payment promo */}
+      <section id="payment-promo" className="scroll-mt-24 py-16 md:py-20">
+        <div className="container mx-auto px-4 md:px-8">
+          <article className="panel-card mx-auto grid max-w-5xl items-center gap-8 rounded-[2rem] p-6 md:grid-cols-[auto_1fr] md:p-10">
+            <PhoneScreenshot
+              src={PAYMENT_PROMO.src}
+              alt={PAYMENT_PROMO.alt}
+              title={PAYMENT_PROMO.title}
+              width={PAYMENT_PROMO.width}
+              height={PAYMENT_PROMO.height}
+              caption
+            />
+            <div>
+              <p className="section-eyebrow">{PAYMENT_PROMO.eyebrow}</p>
+              <h2 className="mt-4 font-display text-3xl font-bold md:text-4xl">
+                {PAYMENT_PROMO.heading}
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-gray-300 md:text-base">
+                {PAYMENT_PROMO.intro}
+              </p>
+              <ul className="mt-6 space-y-3 text-sm text-gray-200 md:text-base">
+                {PAYMENT_PROMO.benefits.map((benefit) => (
+                  <li key={benefit} className="flex gap-3">
+                    <span className="text-accent" aria-hidden="true">
+                      ✓
+                    </span>
+                    <span>{benefit}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 text-sm leading-relaxed text-gray-400">
+                {PAYMENT_PROMO.note}
+              </p>
+              <div className="mt-7">
+                <DownloadButton label={`Download ${BRAND_SHORT} APK`} />
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -387,20 +452,17 @@ export default function Home() {
           <div className="mx-auto max-w-2xl text-center">
             <p className="section-eyebrow">Verified in-app tools</p>
             <h2 className="mt-4 font-display text-3xl font-bold md:text-4xl">
-              JEETO804 Game Features
+              {BRAND} Features
             </h2>
             <p className="mt-3 text-gray-300">
-              Features below are taken from actual JEETO804 screens — not invented
+              Features below are taken from actual BetAA screens — not invented
               gameplay claims.
             </p>
           </div>
 
           <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {FEATURES.map((feature) => (
-              <article
-                key={feature.title}
-                className="feature-card rounded-2xl p-5"
-              >
+              <article key={feature.title} className="feature-card rounded-2xl p-5">
                 <div
                   className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-accent/15 text-accent"
                   aria-hidden="true"
@@ -420,18 +482,21 @@ export default function Home() {
       </section>
 
       {/* F. Download */}
-      <section id="download" className="scroll-mt-24 py-16 md:py-20">
+      <section
+        id="download"
+        className="scroll-mt-24 border-y border-accent/10 bg-black/10 py-16 md:py-20"
+      >
         <div className="container mx-auto px-4 md:px-8">
           <div className="panel-card mx-auto max-w-4xl rounded-[2rem] p-6 md:p-10">
             <div className="text-center md:text-left">
               <p className="section-eyebrow">Trusted download</p>
               <h2 className="mt-3 font-display text-3xl font-bold">
-                JEETO804 APK Download
+                {BRAND} APK Download
               </h2>
               <p className="mt-3 text-gray-300">
-                Get the JEETO804 Android package from the configured referral link.
-                Version and exact file size are shown by the download destination —
-                this page does not invent those values.
+                Get the BetAA Android package from the configured referral link on{" "}
+                {SITE_DOMAIN}. Version and exact file size are shown by the download
+                destination — this page does not invent those values.
               </p>
             </div>
 
@@ -450,7 +515,7 @@ export default function Home() {
             </dl>
 
             <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <DownloadButton label="Download JEETO804 APK" />
+              <DownloadButton label={`Download ${BRAND_SHORT} APK`} />
               <a
                 href="#install"
                 className="text-sm font-semibold text-accent underline-offset-4 hover:underline"
@@ -458,20 +523,30 @@ export default function Home() {
                 View installation instructions →
               </a>
             </div>
+            <p className="mt-4 text-center text-sm text-gray-400 md:text-left">
+              Prefer a long-form walkthrough? Read the{" "}
+              <Link
+                href="/blog/betaa-game-apk-download"
+                className="font-semibold text-accent underline-offset-4 hover:underline"
+              >
+                BetAA Game APK download guide
+              </Link>
+              .
+            </p>
           </div>
         </div>
       </section>
 
       {/* G. Install */}
-      <section id="install" className="scroll-mt-24 border-y border-accent/10 bg-black/10 py-16 md:py-20">
+      <section id="install" className="scroll-mt-24 py-16 md:py-20">
         <div className="container mx-auto px-4 md:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <p className="section-eyebrow">Android setup</p>
             <h2 className="mt-4 font-display text-3xl font-bold md:text-4xl">
-              How to Install JEETO804
+              How to Install {BRAND}
             </h2>
             <p className="mt-3 text-gray-300">
-              Follow these steps to install the JEETO804 APK safely on Android.
+              Follow these steps to install the BetAA Game APK safely on Android.
             </p>
           </div>
 
@@ -492,9 +567,7 @@ export default function Home() {
 
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
             <div className="panel-card rounded-2xl p-6">
-              <h3 className="font-display text-xl font-bold text-accent">
-                Install tips
-              </h3>
+              <h3 className="font-display text-xl font-bold text-accent">Install tips</h3>
               <ul className="mt-4 space-y-3 text-sm text-gray-300">
                 {INSTALL_NOTES.map((note) => (
                   <li key={note} className="flex gap-2">
@@ -523,6 +596,61 @@ export default function Home() {
               </dl>
             </div>
           </div>
+
+          <div className="mt-8 text-center">
+            <Link
+              href="/blog/how-to-install-betaa-game"
+              className="text-sm font-semibold text-accent underline-offset-4 hover:underline"
+            >
+              Full how-to-install BetAA Game guide →
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Blog teaser */}
+      <section
+        id="guides"
+        className="scroll-mt-24 border-y border-accent/10 bg-black/10 py-16 md:py-20"
+      >
+        <div className="container mx-auto px-4 md:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="section-eyebrow">SERP-matched guides</p>
+            <h2 className="mt-4 font-display text-3xl font-bold md:text-4xl">
+              {BRAND} Blog
+            </h2>
+            <p className="mt-3 text-gray-300">
+              Deep guides for the betaa queries people actually search: download,
+              install, register, login, deposit and withdrawal.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {BLOG_POSTS.map((post) => (
+              <Link
+                key={post.slug}
+                href={`/blog/${post.slug}`}
+                className="panel-card group rounded-2xl p-5 transition hover:border-accent/40"
+              >
+                <h3 className="font-display text-lg font-bold text-white group-hover:text-accent">
+                  {post.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-gray-300">
+                  {post.excerpt}
+                </p>
+                <span className="mt-4 inline-block text-sm font-semibold text-accent">
+                  Read guide →
+                </span>
+              </Link>
+            ))}
+          </div>
+          <div className="mt-8 text-center">
+            <Link
+              href="/blog"
+              className="rounded-xl border border-accent/30 bg-secondary/70 px-5 py-3 text-sm font-semibold text-accent transition hover:bg-card"
+            >
+              View all BetAA guides
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -535,8 +663,8 @@ export default function Home() {
               Frequently Asked Questions
             </h2>
             <p className="mt-3 text-gray-300">
-              Straight answers about the JEETO804 game, APK download, install, login
-              and registration.
+              Straight answers about the BetAA Game APK, install, login, registration,
+              deposit and withdrawal.
             </p>
           </div>
           <div className="mt-10">
@@ -647,20 +775,17 @@ function FeatureIcon({ name }: { name: string }) {
 
 function InstallIllustration({ step }: { step: number }) {
   const icons = [
-    // browser
     <svg key="0" viewBox="0 0 48 48" className="h-10 w-10 text-accent" fill="none" aria-hidden="true">
       <rect x="6" y="8" width="36" height="28" rx="4" stroke="currentColor" strokeWidth="2.5" />
       <path d="M6 16h36" stroke="currentColor" strokeWidth="2.5" />
       <circle cx="12" cy="12" r="1.5" fill="currentColor" />
       <circle cx="17" cy="12" r="1.5" fill="currentColor" />
     </svg>,
-    // download
     <svg key="1" viewBox="0 0 48 48" className="h-10 w-10 text-accent" fill="none" aria-hidden="true">
       <path d="M24 10v20" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
       <path d="M16 24l8 8 8-8" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
       <path d="M12 36h24" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
     </svg>,
-    // settings
     <svg key="2" viewBox="0 0 48 48" className="h-10 w-10 text-accent" fill="none" aria-hidden="true">
       <circle cx="24" cy="24" r="6" stroke="currentColor" strokeWidth="2.5" />
       <path
@@ -670,12 +795,10 @@ function InstallIllustration({ step }: { step: number }) {
         strokeLinecap="round"
       />
     </svg>,
-    // install check
     <svg key="3" viewBox="0 0 48 48" className="h-10 w-10 text-accent" fill="none" aria-hidden="true">
       <rect x="12" y="6" width="24" height="36" rx="4" stroke="currentColor" strokeWidth="2.5" />
       <path d="M18 24l4 4 8-8" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>,
-    // open app
     <svg key="4" viewBox="0 0 48 48" className="h-10 w-10 text-accent" fill="none" aria-hidden="true">
       <rect x="14" y="8" width="20" height="32" rx="4" stroke="currentColor" strokeWidth="2.5" />
       <circle cx="24" cy="34" r="2" fill="currentColor" />

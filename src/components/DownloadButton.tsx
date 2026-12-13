@@ -1,4 +1,4 @@
-import { DOWNLOAD_URL } from "@/content/home";
+import { BRAND_SHORT, DOWNLOAD_URL } from "@/content/home";
 
 type DownloadButtonProps = {
   className?: string;
@@ -15,7 +15,7 @@ export default function DownloadButton({
 }: DownloadButtonProps) {
   const isPlay = variant === "play";
   const title = label ?? (isPlay ? "Play Now" : "Download APK");
-  const subtitle = meta ?? (isPlay ? "Open JEETO804" : "Android · Free");
+  const subtitle = meta ?? (isPlay ? `Open ${BRAND_SHORT}` : "Android · Free");
 
   return (
     <a
@@ -23,12 +23,12 @@ export default function DownloadButton({
       target="_blank"
       rel="noopener noreferrer"
       className={`${
-        isPlay ? "jeeto-play-btn" : "jeeto-download-btn"
+        isPlay ? "betaa-play-btn" : "betaa-download-btn"
       } group text-base md:text-lg ${className}`}
     >
-      <span className="jeeto-download-btn__label">
-        <span className="jeeto-download-btn__title">{title}</span>
-        <span className="jeeto-download-btn__meta">{subtitle}</span>
+      <span className="betaa-download-btn__label">
+        <span className="betaa-download-btn__title">{title}</span>
+        <span className="betaa-download-btn__meta">{subtitle}</span>
       </span>
       <span className="download-icon" aria-hidden="true">
         {isPlay ? (

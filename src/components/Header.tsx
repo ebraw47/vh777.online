@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { DOWNLOAD_URL } from "@/content/home";
+import { BRAND, DOWNLOAD_URL } from "@/content/home";
 
 const navLinks = [
   { href: "/#about", label: "About" },
@@ -11,8 +11,10 @@ const navLinks = [
   { href: "/#login", label: "Login" },
   { href: "/#wallet", label: "Deposit" },
   { href: "/#withdraw", label: "Withdraw" },
+  { href: "/#payment-promo", label: "Rewards" },
   { href: "/#features", label: "Features" },
   { href: "/#download", label: "Download" },
+  { href: "/blog", label: "Blog" },
   { href: "/#faq", label: "FAQ" },
 ];
 
@@ -24,25 +26,25 @@ export default function Header() {
       <div className="container mx-auto flex min-h-14 items-center justify-between px-4 py-2.5 md:min-h-16 md:px-8">
         <Link href="/" className="flex items-center" onClick={() => setOpen(false)}>
           <Image
-            src="/assets/jeeto804-header-logo.webp"
-            alt="JEETO804 logo"
-            width={295}
-            height={295}
-            className="h-11 w-auto object-contain drop-shadow-[0_2px_8px_rgba(255,213,74,0.35)] md:h-12"
+            src="/assets/betaa-game-header-logo.webp"
+            alt={`${BRAND} logo`}
+            width={640}
+            height={246}
+            className="h-10 w-auto object-contain drop-shadow-[0_2px_8px_rgba(255,122,0,0.35)] md:h-12"
             priority
           />
-          <span className="sr-only">JEETO804</span>
+          <span className="sr-only">{BRAND}</span>
         </Link>
 
-        <nav className="hidden items-center gap-6 lg:flex">
+        <nav className="hidden items-center gap-5 xl:flex">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
               className="text-sm font-semibold text-white/90 transition hover:text-accent"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
           <a
             href={DOWNLOAD_URL}
@@ -56,7 +58,7 @@ export default function Header() {
 
         <button
           type="button"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-accent/25 bg-secondary text-accent lg:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-accent/25 bg-secondary text-accent xl:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -66,17 +68,17 @@ export default function Header() {
       </div>
 
       {open && (
-        <nav className="border-t border-accent/15 bg-secondary/98 px-4 py-4 lg:hidden">
+        <nav className="border-t border-accent/15 bg-secondary/98 px-4 py-4 xl:hidden">
           <ul className="space-y-1">
             {navLinks.map((link) => (
               <li key={link.href}>
-                <a
+                <Link
                   href={link.href}
                   className="block rounded-xl px-3 py-3 font-semibold text-white hover:bg-card hover:text-accent"
                   onClick={() => setOpen(false)}
                 >
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
             <li className="pt-2">

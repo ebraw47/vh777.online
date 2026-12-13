@@ -1,26 +1,33 @@
-# JEETO804 APK — jeeto804app.com
+# BetAA Game APK — betaa-app.com.pk
 
-Mobile-first Next.js landing page for the **JEETO804** Android game APK.
+Mobile-first Next.js landing page for the **BetAA Game** Android APK.
 
-## Run
+## Brand
+
+- Domain: `https://betaa-app.com.pk`
+- Download / referral: `https://www.link-betaa.com/?dl=57fsn1`
+- Keyword focus: `betaa` / BetAA Game
+- Package focus: single-game BetAA Game promotional site with SERP-matched guides
+
+## Sitemaps
+
+- Main: `https://betaa-app.com.pk/sitemap-index.xml`
+- Pages: `https://betaa-app.com.pk/index.xml`
+- Images: `https://betaa-app.com.pk/image-sitemap.xml`
+
+## Content
+
+Homepage covers download, install, login, register, deposit, withdrawal, features, screenshots and FAQ.
+
+Blog posts are limited to SERP-observed BetAA Game intents: APK download, install, register, login, deposit and withdrawal.
+
+## Assets
+
+Real app screenshots live in `public/assets/` as `betaa-game-*.webp`. Brand logos, favicons and social cards live under `public/` and `public/feature/`.
+
+## Develop
 
 ```bash
 npm install
 npm run dev
-# or
-npm run build && npm run start
 ```
-
-## Brand config
-
-- Domain: `https://jeeto804app.com`
-- Download / referral: `https://qwe.jeeto804app.life/?dl=4a2xol`
-- Package focus: single-game JEETO804 promotional site
-
-## Sections
-
-Hero, About, Screenshots, Login & Registration, Features, APK Download, Install guide, FAQ.
-
-## Assets
-
-Real app screenshots live in `public/assets/` as `jeeto804-game-*.webp`. Generated icon and hero banner assets are also under `public/` and `public/feature/`.
