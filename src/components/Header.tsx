@@ -7,13 +7,12 @@ import { BRAND, DOWNLOAD_URL } from "@/content/home";
 
 const navLinks = [
   { href: "/#about", label: "About" },
-  { href: "/#screenshots", label: "Screenshots" },
-  { href: "/#login", label: "Login" },
-  { href: "/#wallet", label: "Deposit" },
-  { href: "/#withdraw", label: "Withdraw" },
-  { href: "/#payment-promo", label: "Rewards" },
-  { href: "/#features", label: "Features" },
-  { href: "/#download", label: "Download" },
+  { href: "/download", label: "Download" },
+  { href: "/install", label: "Install" },
+  { href: "/register", label: "Register" },
+  { href: "/login", label: "Login" },
+  { href: "/deposit", label: "Deposit" },
+  { href: "/withdraw", label: "Withdraw" },
   { href: "/blog", label: "Blog" },
   { href: "/#faq", label: "FAQ" },
 ];

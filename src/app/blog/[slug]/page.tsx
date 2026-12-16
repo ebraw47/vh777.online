@@ -157,17 +157,55 @@ export default async function BlogPostPage({ params }: PageProps) {
         <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
           <DownloadButton label="Download BetAA APK" />
           <Link
-            href="/#install"
+            href="/download"
             className="text-sm font-semibold text-accent underline-offset-4 hover:underline"
           >
-            Back to homepage install steps →
+            BetAA Game APK download page →
           </Link>
         </div>
 
+        <aside className="mt-14 border-t border-white/10 pt-10">
+          <h2 className="font-display text-2xl font-bold text-accent">
+            Primary {BRAND} how-to pages
+          </h2>
+          <ul className="mt-5 space-y-3">
+            <li>
+              <Link href="/download" className="font-semibold text-white hover:text-accent">
+                BetAA Game APK Download Pakistan 2026
+              </Link>
+            </li>
+            <li>
+              <Link href="/install" className="font-semibold text-white hover:text-accent">
+                How to Install BetAA Game on Android
+              </Link>
+            </li>
+            <li>
+              <Link href="/register" className="font-semibold text-white hover:text-accent">
+                BetAA Game Register – Create Account
+              </Link>
+            </li>
+            <li>
+              <Link href="/login" className="font-semibold text-white hover:text-accent">
+                BetAA Game Login – Sign In Guide
+              </Link>
+            </li>
+            <li>
+              <Link href="/deposit" className="font-semibold text-white hover:text-accent">
+                BetAA Game Deposit – Add Funds
+              </Link>
+            </li>
+            <li>
+              <Link href="/withdraw" className="font-semibold text-white hover:text-accent">
+                BetAA Game Withdraw – Cash Out Guide
+              </Link>
+            </li>
+          </ul>
+        </aside>
+
         {related.length > 0 && (
-          <aside className="mt-14 border-t border-white/10 pt-10">
+          <aside className="mt-10 border-t border-white/10 pt-10">
             <h2 className="font-display text-2xl font-bold text-accent">
-              Related BetAA guides
+              Related BetAA blog posts
             </h2>
             <ul className="mt-5 space-y-3">
               {related.map((item) => (

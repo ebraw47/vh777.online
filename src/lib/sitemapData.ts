@@ -1,7 +1,8 @@
 import { BLOG_POSTS } from "@/content/blogs";
+import { HOW_TO_GUIDES } from "@/content/guides";
 
 export const SITE_URL = "https://betaa-app.com.pk";
-export const LAST_MODIFIED = "2026-12-13";
+export const LAST_MODIFIED = "2026-12-16";
 
 export const SITEMAP_XML_HEADERS = {
   "Content-Type": "application/xml; charset=utf-8",
@@ -88,6 +89,19 @@ export const SITEMAP_PAGES: SitemapPage[] = [
     priority: 1,
     images: HOME_IMAGES,
   },
+  ...HOW_TO_GUIDES.map((guide) => ({
+    path: guide.path,
+    lastModified: guide.dateModified,
+    changeFrequency: "weekly" as const,
+    priority: guide.slug === "download" ? 0.95 : 0.9,
+    images: [
+      {
+        path: guide.heroImage,
+        title: guide.h1,
+        caption: guide.heroAlt,
+      },
+    ],
+  })),
   {
     path: "/blog",
     lastModified: LAST_MODIFIED,
@@ -98,7 +112,7 @@ export const SITEMAP_PAGES: SitemapPage[] = [
     path: `/blog/${post.slug}`,
     lastModified: post.dateModified,
     changeFrequency: "weekly" as const,
-    priority: 0.7,
+    priority: 0.65,
     images: [
       {
         path: post.heroImage,

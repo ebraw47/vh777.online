@@ -6,7 +6,7 @@ import DownloadButton from "@/components/DownloadButton";
 import FAQAccordion from "@/components/FAQAccordion";
 import PhoneScreenshot from "@/components/PhoneScreenshot";
 import ScreenshotGallery from "@/components/ScreenshotGallery";
-import { BLOG_POSTS } from "@/content/blogs";
+import { HOW_TO_GUIDES } from "@/content/guides";
 import {
   ABOUT_PARAGRAPHS,
   APK_DETAILS,
@@ -121,12 +121,12 @@ export default function Home() {
 
             <div className="mt-7 flex flex-col items-center gap-4 sm:flex-row md:justify-start">
               <DownloadButton />
-              <a
-                href="#install"
+              <Link
+                href="/install"
                 className="rounded-xl border border-accent/30 bg-secondary/70 px-5 py-3 text-sm font-semibold text-accent transition hover:bg-card"
               >
                 Installation guide
-              </a>
+              </Link>
             </div>
 
             <ul className="mt-7 flex flex-wrap justify-center gap-3 md:justify-start">
@@ -264,7 +264,7 @@ export default function Home() {
                   ))}
                 </ol>
                 <Link
-                  href="/blog/how-to-login-betaa-game"
+                  href="/login"
                   className="mt-5 inline-block text-sm font-semibold text-accent underline-offset-4 hover:underline"
                 >
                   Full BetAA login guide →
@@ -296,7 +296,7 @@ export default function Home() {
                   ))}
                 </ol>
                 <Link
-                  href="/blog/how-to-register-on-betaa-game"
+                  href="/register"
                   className="mt-5 inline-block text-sm font-semibold text-accent underline-offset-4 hover:underline"
                 >
                   Full BetAA register guide →
@@ -357,7 +357,7 @@ export default function Home() {
                   ))}
                 </ol>
                 <Link
-                  href="/blog/how-to-deposit-betaa-game"
+                  href="/deposit"
                   className="mt-5 inline-block text-sm font-semibold text-accent underline-offset-4 hover:underline"
                 >
                   Full BetAA deposit guide →
@@ -389,7 +389,7 @@ export default function Home() {
                   ))}
                 </ol>
                 <Link
-                  href="/blog/betaa-game-withdrawal-guide"
+                  href="/withdraw"
                   className="mt-5 inline-block text-sm font-semibold text-accent underline-offset-4 hover:underline"
                 >
                   Full BetAA withdrawal guide →
@@ -516,17 +516,17 @@ export default function Home() {
 
             <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <DownloadButton label={`Download ${BRAND_SHORT} APK`} />
-              <a
-                href="#install"
+              <Link
+                href="/install"
                 className="text-sm font-semibold text-accent underline-offset-4 hover:underline"
               >
                 View installation instructions →
-              </a>
+              </Link>
             </div>
             <p className="mt-4 text-center text-sm text-gray-400 md:text-left">
               Prefer a long-form walkthrough? Read the{" "}
               <Link
-                href="/blog/betaa-game-apk-download"
+                href="/download"
                 className="font-semibold text-accent underline-offset-4 hover:underline"
               >
                 BetAA Game APK download guide
@@ -599,7 +599,7 @@ export default function Home() {
 
           <div className="mt-8 text-center">
             <Link
-              href="/blog/how-to-install-betaa-game"
+              href="/install"
               className="text-sm font-semibold text-accent underline-offset-4 hover:underline"
             >
               Full how-to-install BetAA Game guide →
@@ -608,37 +608,37 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Blog teaser */}
+      {/* How-to guides teaser */}
       <section
         id="guides"
         className="scroll-mt-24 border-y border-accent/10 bg-black/10 py-16 md:py-20"
       >
         <div className="container mx-auto px-4 md:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="section-eyebrow">SERP-matched guides</p>
+            <p className="section-eyebrow">SERP-matched how-to pages</p>
             <h2 className="mt-4 font-display text-3xl font-bold md:text-4xl">
-              {BRAND} Blog
+              {BRAND} How-to Guides
             </h2>
             <p className="mt-3 text-gray-300">
-              Deep guides for the betaa queries people actually search: download,
-              install, register, login, deposit and withdrawal.
+              Short branded URLs for the betaa queries people actually search:
+              download, install, register, login, deposit and withdrawal.
             </p>
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {BLOG_POSTS.map((post) => (
+            {HOW_TO_GUIDES.map((guide) => (
               <Link
-                key={post.slug}
-                href={`/blog/${post.slug}`}
+                key={guide.slug}
+                href={guide.path}
                 className="panel-card group rounded-2xl p-5 transition hover:border-accent/40"
               >
                 <h3 className="font-display text-lg font-bold text-white group-hover:text-accent">
-                  {post.title}
+                  {guide.h1}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-gray-300">
-                  {post.excerpt}
+                  {guide.intro}
                 </p>
                 <span className="mt-4 inline-block text-sm font-semibold text-accent">
-                  Read guide →
+                  Open guide →
                 </span>
               </Link>
             ))}
@@ -648,7 +648,7 @@ export default function Home() {
               href="/blog"
               className="rounded-xl border border-accent/30 bg-secondary/70 px-5 py-3 text-sm font-semibold text-accent transition hover:bg-card"
             >
-              View all BetAA guides
+              Also browse the BetAA blog
             </Link>
           </div>
         </div>

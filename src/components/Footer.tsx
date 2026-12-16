@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BLOG_POSTS } from "@/content/blogs";
+import { HOW_TO_GUIDES } from "@/content/guides";
 import { BRAND, DOWNLOAD_URL, SITE_DOMAIN } from "@/content/home";
 
 export default function Footer() {
@@ -9,28 +9,31 @@ export default function Footer() {
         <div>
           <h2 className="font-display text-xl font-bold text-accent">{BRAND}</h2>
           <p className="mt-3 text-sm leading-relaxed text-gray-300">
-            Dedicated Android landing page for the {BRAND} APK — lobby screenshots,
-            login and registration guidance, wallet help, and a trusted download path
-            for users searching betaa in Pakistan.
+            Dedicated Android landing page for the {BRAND} APK — download, install,
+            login, register, deposit and withdrawal guides for users searching betaa
+            in Pakistan.
           </p>
         </div>
 
         <div>
-          <h2 className="mb-3 text-lg font-semibold text-accent">On This Site</h2>
+          <h2 className="mb-3 text-lg font-semibold text-accent">How-to guides</h2>
+          <ul className="space-y-2 text-sm text-gray-300">
+            {HOW_TO_GUIDES.map((guide) => (
+              <li key={guide.slug}>
+                <Link href={guide.path} className="hover:text-accent">
+                  {guide.h1}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h2 className="mb-3 text-lg font-semibold text-accent">Site & legal</h2>
           <ul className="space-y-2 text-sm text-gray-300">
             <li>
               <a href="/#about" className="hover:text-accent">
                 About {BRAND}
-              </a>
-            </li>
-            <li>
-              <a href="/#download" className="hover:text-accent">
-                APK Download
-              </a>
-            </li>
-            <li>
-              <a href="/#install" className="hover:text-accent">
-                How to Install
               </a>
             </li>
             <li>
@@ -43,19 +46,6 @@ export default function Footer() {
                 FAQ
               </a>
             </li>
-          </ul>
-        </div>
-
-        <div>
-          <h2 className="mb-3 text-lg font-semibold text-accent">Guides & Legal</h2>
-          <ul className="space-y-2 text-sm text-gray-300">
-            {BLOG_POSTS.slice(0, 3).map((post) => (
-              <li key={post.slug}>
-                <Link href={`/blog/${post.slug}`} className="hover:text-accent">
-                  {post.title}
-                </Link>
-              </li>
-            ))}
             <li>
               <Link href="/privacy" className="hover:text-accent">
                 Privacy Policy
