@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Script from "next/script";
+import AffiliateNote from "@/components/AffiliateNote";
 import DownloadButton from "@/components/DownloadButton";
 import {
   BLOG_POSTS,
@@ -72,7 +73,7 @@ export default async function BlogPostPage({ params }: PageProps) {
       name: BRAND,
       logo: {
         "@type": "ImageObject",
-        url: `${SITE_URL}/assets/betaa-game-hero-logo.webp`,
+        url: `${SITE_URL}/assets/vh777-logo.webp`,
       },
     },
     image: [`${SITE_URL}${post.heroImage}`],
@@ -87,8 +88,8 @@ export default async function BlogPostPage({ params }: PageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
 
-      <article className="container mx-auto max-w-3xl px-4 py-12 md:px-8 md:py-16">
-        <nav className="text-sm text-gray-400">
+      <article className="mx-auto max-w-3xl px-4 py-8 md:px-8 md:py-14">
+        <nav className="text-sm text-muted">
           <Link href="/" className="hover:text-accent">
             Home
           </Link>
@@ -97,37 +98,37 @@ export default async function BlogPostPage({ params }: PageProps) {
             Blog
           </Link>
           <span className="mx-2">/</span>
-          <span className="text-gray-300">{post.title}</span>
+          <span className="text-ink">{post.title}</span>
         </nav>
 
-        <header className="mt-6">
+        <header className="mt-5">
           <p className="section-eyebrow">{BRAND} guide</p>
-          <h1 className="mt-4 font-display text-3xl font-bold leading-tight md:text-4xl">
+          <h1 className="mt-3 font-display text-[1.7rem] font-bold leading-tight text-ink md:text-4xl">
             {post.title}
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-gray-300 md:text-lg">
+          <p className="mt-3 text-base leading-relaxed text-muted md:text-lg">
             {post.excerpt}
           </p>
           <time
             dateTime={post.datePublished}
-            className="mt-4 block text-sm font-semibold text-accent"
+            className="mt-3 block text-sm font-semibold text-accent"
           >
             Updated {post.dateModified}
           </time>
         </header>
 
-        <div className="mt-8 overflow-hidden rounded-3xl border border-accent/20 bg-black/20">
+        <div className="mt-6 overflow-hidden rounded-3xl border border-line bg-white p-3">
           <Image
             src={post.heroImage}
             alt={post.heroAlt}
             width={post.heroWidth}
             height={post.heroHeight}
-            className="mx-auto h-auto max-h-[520px] w-auto object-contain"
+            className="mx-auto h-auto max-h-[420px] w-auto object-contain"
             priority
           />
         </div>
 
-        <div className="prose-blog mt-10 space-y-8">
+        <div className="prose-blog mt-8 space-y-8">
           {post.sections.map((section) => (
             <section key={section.heading}>
               <h2>{section.heading}</h2>
@@ -154,65 +155,66 @@ export default async function BlogPostPage({ params }: PageProps) {
           ))}
         </div>
 
-        <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-          <DownloadButton label="Download BetAA APK" />
+        <div className="mt-8">
+          <DownloadButton label="Download VH777" />
+          <AffiliateNote className="mt-3" />
           <Link
             href="/download"
-            className="text-sm font-semibold text-accent underline-offset-4 hover:underline"
+            className="mt-4 inline-block text-sm font-semibold text-accent underline-offset-4 hover:underline"
           >
-            BetAA Game APK download page →
+            VH777 APK download page →
           </Link>
         </div>
 
-        <aside className="mt-14 border-t border-white/10 pt-10">
-          <h2 className="font-display text-2xl font-bold text-accent">
+        <aside className="mt-12 border-t border-line pt-8">
+          <h2 className="font-display text-2xl font-bold text-ink">
             Primary {BRAND} how-to pages
           </h2>
-          <ul className="mt-5 space-y-3">
+          <ul className="mt-4 space-y-3">
             <li>
-              <Link href="/download" className="font-semibold text-white hover:text-accent">
-                BetAA Game APK Download Pakistan 2026
+              <Link href="/download" className="font-semibold text-accent hover:underline">
+                How to Download VH777 on Android and iPhone
               </Link>
             </li>
             <li>
-              <Link href="/install" className="font-semibold text-white hover:text-accent">
-                How to Install BetAA Game on Android
+              <Link href="/install" className="font-semibold text-accent hover:underline">
+                How to Install VH777 on Android and iPhone
               </Link>
             </li>
             <li>
-              <Link href="/register" className="font-semibold text-white hover:text-accent">
-                BetAA Game Register – Create Account
+              <Link href="/register" className="font-semibold text-accent hover:underline">
+                VH777 Register – Create Account Pakistan 2026
               </Link>
             </li>
             <li>
-              <Link href="/login" className="font-semibold text-white hover:text-accent">
-                BetAA Game Login – Sign In Guide
+              <Link href="/login" className="font-semibold text-accent hover:underline">
+                VH777 Login – Sign In Guide Pakistan 2026
               </Link>
             </li>
             <li>
-              <Link href="/deposit" className="font-semibold text-white hover:text-accent">
-                BetAA Game Deposit – Add Funds
+              <Link href="/deposit" className="font-semibold text-accent hover:underline">
+                VH777 Deposit – EasyPaisa, JazzCash & PK Wallet
               </Link>
             </li>
             <li>
-              <Link href="/withdraw" className="font-semibold text-white hover:text-accent">
-                BetAA Game Withdraw – Cash Out Guide
+              <Link href="/withdraw" className="font-semibold text-accent hover:underline">
+                VH777 Withdraw – EasyPaisa, JazzCash or Bank
               </Link>
             </li>
           </ul>
         </aside>
 
         {related.length > 0 && (
-          <aside className="mt-10 border-t border-white/10 pt-10">
-            <h2 className="font-display text-2xl font-bold text-accent">
-              Related BetAA blog posts
+          <aside className="mt-10 border-t border-line pt-8">
+            <h2 className="font-display text-2xl font-bold text-ink">
+              Related VH777 blog posts
             </h2>
-            <ul className="mt-5 space-y-3">
+            <ul className="mt-4 space-y-3">
               {related.map((item) => (
                 <li key={item.slug}>
                   <Link
                     href={`/blog/${item.slug}`}
-                    className="font-semibold text-white hover:text-accent"
+                    className="font-semibold text-accent hover:underline"
                   >
                     {item.title}
                   </Link>

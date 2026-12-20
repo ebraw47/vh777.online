@@ -1,29 +1,27 @@
-# BetAA Game APK — betaa-app.com.pk
+# VH777 — vh777.online
 
-Mobile-first Next.js landing page for the **BetAA Game** Android APK.
+Independent mobile-first guide for **VH777** in Pakistan.
 
 ## Brand
 
-- Domain: `https://betaa-app.com.pk`
-- Download / referral: `https://www.link-betaa.com/?dl=57fsn1`
-- Keyword focus: `betaa` / BetAA Game
-- Package focus: single-game BetAA Game promotional site with SERP-matched guides
+- Domain: `https://vh777.online`
+- Download / play affiliate link: `https://baji321.club/?dl=dsgzbk`
+- Keyword focus: `vh777` / VH777 Game
 
 ## Sitemaps
 
-- Main: `https://betaa-app.com.pk/sitemap-index.xml`
-- Pages: `https://betaa-app.com.pk/index.xml`
-- Images: `https://betaa-app.com.pk/image-sitemap.xml`
+- Main: `https://vh777.online/sitemap-index.xml`
+- Pages: `https://vh777.online/index.xml`
+- Images: `https://vh777.online/image-sitemap.xml`
 
-## Content
+## How-to pages
 
-Homepage covers download, install, login, register, deposit, withdrawal, features, screenshots and FAQ.
-
-Blog posts are limited to SERP-observed BetAA Game intents: APK download, install, register, login, deposit and withdrawal.
-
-## Assets
-
-Real app screenshots live in `public/assets/` as `betaa-game-*.webp`. Brand logos, favicons and social cards live under `public/` and `public/feature/`.
+- `/download`
+- `/install`
+- `/register`
+- `/login`
+- `/deposit`
+- `/withdraw`
 
 ## Develop
 

@@ -14,19 +14,19 @@ export default function FAQAccordion({ items }: { items: readonly FAQ[] }) {
         return (
           <div
             key={faq.q}
-            className="overflow-hidden rounded-2xl border border-accent/15 bg-card/80"
+            className="overflow-hidden rounded-2xl border border-line bg-white"
           >
             <button
               type="button"
-              className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
+              className="flex w-full items-center justify-between gap-4 px-4 py-4 text-left md:px-5"
               aria-expanded={isOpen}
               onClick={() => setOpen(isOpen ? null : index)}
             >
-              <h3 className="font-display text-base font-semibold text-white md:text-lg">
+              <h3 className="font-display text-base font-semibold text-ink md:text-lg">
                 {faq.q}
               </h3>
               <span
-                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent transition ${
+                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent transition ${
                   isOpen ? "rotate-45" : ""
                 }`}
                 aria-hidden="true"
@@ -40,7 +40,7 @@ export default function FAQAccordion({ items }: { items: readonly FAQ[] }) {
               }`}
             >
               <div className="overflow-hidden">
-                <p className="px-5 pb-5 text-sm leading-relaxed text-gray-300 md:text-base">
+                <p className="px-4 pb-5 text-sm leading-relaxed text-muted md:px-5 md:text-base">
                   {faq.a}
                 </p>
               </div>

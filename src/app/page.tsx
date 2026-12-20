@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Script from "next/script";
 import type { Metadata } from "next";
+import AffiliateNote from "@/components/AffiliateNote";
 import DownloadButton from "@/components/DownloadButton";
 import FAQAccordion from "@/components/FAQAccordion";
 import PhoneScreenshot from "@/components/PhoneScreenshot";
@@ -12,7 +13,6 @@ import {
   APK_DETAILS,
   AUTH_SCREENSHOTS,
   BRAND,
-  BRAND_SHORT,
   DEPOSIT_STEPS,
   DOWNLOAD_STEPS,
   FAQS,
@@ -20,8 +20,9 @@ import {
   GALLERY_SCREENSHOTS,
   HOME_META,
   INSTALL_NOTES,
+  LOBBY_CATEGORIES,
   LOGIN_STEPS,
-  PAYMENT_PROMO,
+  OFFER_CARDS,
   REGISTER_STEPS,
   SITE_DOMAIN,
   SITE_URL,
@@ -31,7 +32,7 @@ import {
 } from "@/content/home";
 
 export const metadata: Metadata = {
-  title: HOME_META.title,
+  title: { absolute: HOME_META.title },
   description: HOME_META.description,
   alternates: { canonical: SITE_URL },
   openGraph: {
@@ -41,9 +42,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: `${SITE_URL}/feature/og-image.webp`,
-        width: 1024,
-        height: 1024,
-        alt: "BetAA Game APK download hero branding",
+        width: 1200,
+        height: 630,
+        alt: "VH777 APK Download Pakistan 2026",
       },
     ],
   },
@@ -77,7 +78,7 @@ export default function Home() {
     },
     primaryImageOfPage: {
       "@type": "ImageObject",
-      url: `${SITE_URL}/assets/betaa-game-hero-logo.webp`,
+      url: `${SITE_URL}/assets/vh777-logo.webp`,
     },
   };
 
@@ -94,65 +95,77 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
       />
 
-      {/* A. Hero */}
       <section
         id="hero"
-        className="relative overflow-hidden border-b border-accent/10 pb-24 pt-8 md:pb-20 md:pt-12"
+        className="px-3 pb-4 pt-3 md:px-6 md:pb-10 md:pt-6 lg:px-8"
       >
-        <div className="container mx-auto grid items-center gap-10 px-4 md:grid-cols-2 md:gap-12 md:px-8">
-          <div className="order-1 text-center md:text-left">
-            <p className="section-eyebrow mb-4">BetAA Android Game · Pakistan</p>
-
-            <h1 className="font-display text-4xl font-extrabold tracking-tight md:text-5xl lg:text-6xl">
-              <span className="betaa-wordmark">
-                <span className="betaa-wordmark__bet">Bet</span>
-                <span className="betaa-wordmark__aa">AA</span>
-              </span>
-              <span className="mt-2 block text-2xl font-bold text-white md:text-3xl lg:text-4xl">
-                Game APK Download
-              </span>
-            </h1>
-
-            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-gray-200 md:mx-0 md:text-lg">
-              Download the BetAA Game APK and open a mobile game hub built around Hot,
-              slots, fishing, cards and invite rewards — with login, registration,
-              deposit and withdrawal tools ready on Android.
-            </p>
-
-            <div className="mt-7 flex flex-col items-center gap-4 sm:flex-row md:justify-start">
-              <DownloadButton />
-              <Link
-                href="/install"
-                className="rounded-xl border border-accent/30 bg-secondary/70 px-5 py-3 text-sm font-semibold text-accent transition hover:bg-card"
-              >
-                Installation guide
-              </Link>
-            </div>
-
-            <ul className="mt-7 flex flex-wrap justify-center gap-3 md:justify-start">
-              {APK_DETAILS.slice(0, 4).map((item) => (
-                <li
-                  key={item.label}
-                  className="rounded-full border border-white/10 bg-black/20 px-3.5 py-1.5 text-xs text-gray-200"
-                >
-                  <span className="text-accent">{item.label}:</span> {item.value}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="order-2 flex justify-center">
-            <div className="betaa-float relative w-full max-w-[240px] sm:max-w-[280px] md:max-w-[300px]">
-              <div className="overflow-hidden rounded-[2rem] border-[3px] border-accent/45 bg-secondary/40 p-1.5 shadow-[0_18px_40px_rgba(0,0,0,0.4)] ring-1 ring-white/10">
+        <div className="mx-auto max-w-6xl overflow-hidden rounded-[1.6rem] border border-line bg-white shadow-card md:rounded-[2rem]">
+          <div className="grid items-center gap-4 px-3.5 py-4 min-[360px]:gap-5 min-[360px]:px-4 min-[360px]:py-5 md:grid-cols-[1.1fr_0.9fr] md:gap-8 md:px-8 md:py-10 lg:px-10 lg:py-12">
+            <div>
+              <div className="flex items-start justify-between gap-3 md:block">
+                <div className="min-w-0">
+                  <p className="section-eyebrow">Pakistan guide · 18+</p>
+                  <h1 className="mt-3 font-display text-[1.7rem] font-bold leading-[1.08] tracking-tight text-ink min-[360px]:text-[1.85rem] sm:text-4xl md:text-5xl">
+                    VH777 APK Download
+                    <span className="mt-1 block text-[1.15rem] font-semibold text-accent sm:text-2xl md:text-3xl">
+                      Pakistan 2026
+                    </span>
+                  </h1>
+                </div>
                 <Image
-                  src="/assets/betaa-game-hero-logo.webp"
-                  alt={`${BRAND} logo for ${SITE_DOMAIN}`}
-                  title={`${BRAND} Logo`}
+                  src="/assets/vh777-logo.webp"
+                  alt="VH777 official game logo for vh777.online"
                   width={1024}
                   height={1024}
                   priority
-                  className="h-auto w-full rounded-[1.55rem] object-cover"
-                  sizes="(max-width: 640px) 240px, (max-width: 768px) 280px, 300px"
+                  className="h-[4.6rem] w-[4.6rem] shrink-0 rounded-2xl object-contain shadow-card md:hidden"
+                  sizes="74px"
+                />
+              </div>
+
+              <p className="mt-3 max-w-xl text-[0.98rem] font-medium leading-relaxed tracking-tight text-muted md:mt-5 md:text-lg">
+                Mobile lobby for slots, cards, fishing, mini games and sports.
+                Register or log in, then use EasyPaisa QR, JazzCash or PK wallet.
+                Independent guide for adults 18+.
+              </p>
+
+              <div className="mt-4 grid grid-cols-1 gap-2.5 min-[360px]:grid-cols-2 md:mt-7 md:flex md:flex-wrap">
+                <DownloadButton className="w-full md:w-auto" />
+                <DownloadButton
+                  variant="play"
+                  className="w-full md:w-auto"
+                  label="Play Now"
+                />
+              </div>
+              <AffiliateNote className="mt-3" />
+
+              <ul className="mt-4 hidden grid-cols-3 gap-2 min-[360px]:grid md:mt-6 md:max-w-lg">
+                {[
+                  { n: "PKR", l: "Local wallets" },
+                  { n: "APK", l: "Android" },
+                  { n: "18+", l: "Adults only" },
+                ].map((item) => (
+                  <li
+                    key={item.l}
+                    className="rounded-2xl border border-line bg-primary px-1.5 py-2 text-center"
+                  >
+                    <div className="font-display text-base font-bold tracking-tight text-ink md:text-xl">{item.n}</div>
+                    <div className="mt-0.5 text-[11px] font-medium text-muted md:text-sm">{item.l}</div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="hidden justify-center md:flex md:justify-end">
+              <div className="rounded-[1.6rem] bg-primary p-3 shadow-card">
+                <Image
+                  src="/assets/vh777-logo.webp"
+                  alt="VH777 logo used on the vh777.online homepage"
+                  width={1024}
+                  height={1024}
+                  priority
+                  className="h-56 w-56 rounded-[1.25rem] object-contain lg:h-72 lg:w-72"
+                  sizes="(max-width: 1024px) 224px, 288px"
                 />
               </div>
             </div>
@@ -160,105 +173,137 @@ export default function Home() {
         </div>
       </section>
 
-      {/* B. About */}
-      <section id="about" className="scroll-mt-24 py-16 md:py-20">
-        <div className="container mx-auto grid items-center gap-10 px-4 md:grid-cols-2 md:px-8">
+      <section id="download" className="scroll-mt-20 border-y border-line bg-white px-4 py-10 md:px-8 md:py-16">
+        <div className="mx-auto max-w-4xl">
+          <div className="panel-card rounded-[1.6rem] p-5 md:p-10">
+            <p className="section-eyebrow">Trusted download path</p>
+            <h2 className="mt-3 font-display text-2xl font-bold text-ink md:text-3xl">
+              {BRAND} APK Download
+            </h2>
+            <p className="mt-3 text-muted">
+              Get the VH777 package from the affiliate Download button on {SITE_DOMAIN}.
+              Version and exact file size are shown by the download destination — this
+              page does not invent those values.
+            </p>
+
+            <dl className="spec-table mt-6 overflow-hidden rounded-2xl border border-line">
+              {APK_DETAILS.map((item) => (
+                <div
+                  key={item.label}
+                  className="grid gap-1 border-b border-line px-4 py-3 last:border-b-0 sm:grid-cols-[11rem_1fr] sm:items-center sm:gap-4 sm:px-5"
+                >
+                  <dt className="font-display text-[0.78rem] font-semibold uppercase tracking-[0.12em] text-accent">
+                    {item.label}
+                  </dt>
+                  <dd className="text-[0.98rem] font-semibold tracking-tight text-ink">{item.value}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <DownloadButton label="Download VH777" />
+              <Link
+                href="/install"
+                className="text-sm font-semibold text-accent underline-offset-4 hover:underline"
+              >
+                View installation instructions →
+              </Link>
+            </div>
+            <AffiliateNote className="mt-3" />
+            <p className="mt-3 text-sm text-muted">
+              Prefer a long-form walkthrough? Read the{" "}
+              <Link href="/download" className="font-semibold text-accent hover:underline">
+                VH777 APK download guide
+              </Link>
+              .
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" className="scroll-mt-20 px-4 py-10 md:px-8 md:py-16">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-2">
           <div>
             <p className="section-eyebrow">About the app</p>
-            <h2 className="mt-4 font-display text-3xl font-bold md:text-4xl">
+            <h2 className="mt-3 font-display text-2xl font-bold text-ink md:text-4xl">
               About {BRAND}
             </h2>
-            <div className="mt-5 space-y-4 text-base leading-relaxed text-gray-300">
+            <div className="mt-4 space-y-3 text-base leading-relaxed text-muted">
               {ABOUT_PARAGRAPHS.map((paragraph) => (
                 <p key={paragraph.slice(0, 48)}>{paragraph}</p>
               ))}
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 gap-3">
             <PhoneScreenshot
-              {...{
-                src: "/assets/betaa-game-home-lobby.webp",
-                alt: "BetAA Game home lobby with Hot, Slot, Fishing and Cards categories",
-                title: "Game Lobby",
-                width: 595,
-                height: 1024,
-              }}
+              src="/assets/VH777-game-menu.webp"
+              alt="VH777 home lobby with Hot, Slot, Cards, Fishing and Sports"
+              title="Game Lobby"
+              width={581}
+              height={1024}
               className="max-w-none"
               caption
             />
             <PhoneScreenshot
-              {...{
-                src: "/assets/betaa-game-free-draw-bonus.webp",
-                alt: "BetAA Game free draw bonus promotional screen",
-                title: "Free Draw Bonus",
-                width: 608,
-                height: 1024,
-              }}
-              className="mt-8 max-w-none"
+              src="/assets/VH777-game-deposit.webp"
+              alt="VH777 deposit screen with EasyPaisa QR, JazzCash and PK wallet"
+              title="Deposit"
+              width={854}
+              height={1504}
+              className="mt-6 max-w-none"
               caption
             />
           </div>
         </div>
       </section>
 
-      {/* C. Screenshots */}
-      <section
-        id="screenshots"
-        className="scroll-mt-24 border-y border-accent/10 bg-black/10 py-16 md:py-20"
-      >
-        <div className="container mx-auto px-4 md:px-8">
+      <section id="screenshots" className="scroll-mt-20 border-y border-line bg-white py-10 md:py-16">
+        <div className="mx-auto max-w-6xl px-4 md:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <p className="section-eyebrow">Real app screens</p>
-            <h2 className="mt-4 font-display text-3xl font-bold md:text-4xl">
+            <h2 className="mt-3 font-display text-2xl font-bold text-ink md:text-4xl">
               {BRAND} Screenshots
             </h2>
-            <p className="mt-3 text-gray-300">
-              Browse lobby, free-draw bonus, message center and registration-success
-              screens from the BetAA Android app. Deposit, withdrawal, login and
-              register screens appear with their matching guides below.
+            <p className="mt-3 text-muted">
+              Lobby, deposit, register, login, withdraw, lucky wheel and support
+              screens from the Pakistan build.
             </p>
           </div>
-          <div className="mt-10">
+          <div className="mt-8">
             <ScreenshotGallery items={GALLERY_SCREENSHOTS} />
           </div>
         </div>
       </section>
 
-      {/* D. Login & Registration */}
-      <section id="login" className="scroll-mt-24 py-16 md:py-20">
-        <div className="container mx-auto px-4 md:px-8">
+      <section id="login" className="scroll-mt-20 px-4 py-10 md:px-8 md:py-16">
+        <div className="mx-auto max-w-6xl">
           <div className="mx-auto max-w-2xl text-center">
             <p className="section-eyebrow">Account access</p>
-            <h2 className="mt-4 font-display text-3xl font-bold md:text-4xl">
+            <h2 className="mt-3 font-display text-2xl font-bold text-ink md:text-4xl">
               {BRAND} Login and Registration
             </h2>
-            <p className="mt-3 text-gray-300">
-              Each guide sits beside the real BetAA auth screenshot so you can follow
+            <p className="mt-3 text-muted">
+              Each guide sits beside the real VH777 auth screenshot so you can follow
               the same fields shown in the app.
             </p>
           </div>
 
-          <div className="mt-12 space-y-10">
-            <article
-              id="login-page"
-              className="panel-card grid items-center gap-8 rounded-3xl p-6 md:grid-cols-[auto_1fr] md:p-8"
-            >
+          <div className="mt-8 space-y-6">
+            <article className="panel-card grid items-center gap-6 rounded-3xl p-4 md:grid-cols-[auto_1fr] md:p-8">
               <PhoneScreenshot {...AUTH_SCREENSHOTS.login} caption />
               <div>
-                <h3 className="font-display text-2xl font-bold text-accent">
+                <h3 className="font-display text-xl font-bold text-accent md:text-2xl">
                   {BRAND} Login Page
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-gray-300 md:text-base">
-                  The login screen lets you sign in with the phone number used at
-                  registration, enter your password, and open recovery or support help
-                  when access fails.
+                <p className="mt-3 text-sm leading-relaxed text-muted md:text-base">
+                  Login uses Phone number/Profile plus password. The same card shows
+                  Remember password, Forgot Password, Customer Service and Google
+                  quick login.
                 </p>
-                <ol className="mt-6 space-y-3 text-sm text-gray-200">
+                <ol className="mt-5 space-y-3 text-sm text-ink">
                   {LOGIN_STEPS.map((step, i) => (
                     <li key={step} className="flex gap-3">
-                      <span className="install-step__num h-8 w-8 shrink-0 text-sm">
-                        {i + 1}
-                      </span>
+                      <span className="install-step__num h-8 w-8 shrink-0 text-sm">{i + 1}</span>
                       <span className="pt-1">{step}</span>
                     </li>
                   ))}
@@ -267,30 +312,24 @@ export default function Home() {
                   href="/login"
                   className="mt-5 inline-block text-sm font-semibold text-accent underline-offset-4 hover:underline"
                 >
-                  Full BetAA login guide →
+                  Full VH777 login guide →
                 </Link>
               </div>
             </article>
 
-            <article
-              id="register"
-              className="panel-card grid items-center gap-8 rounded-3xl p-6 md:grid-cols-[1fr_auto] md:p-8"
-            >
+            <article className="panel-card grid items-center gap-6 rounded-3xl p-4 md:grid-cols-[1fr_auto] md:p-8">
               <div className="order-2 md:order-1">
-                <h3 className="font-display text-2xl font-bold text-accent">
+                <h3 className="font-display text-xl font-bold text-accent md:text-2xl">
                   {BRAND} Registration Page
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-gray-300 md:text-base">
-                  Registration collects a phone number, password, optional referral
-                  code, and an 18+ user-agreement confirmation before creating the
-                  account.
+                <p className="mt-3 text-sm leading-relaxed text-muted md:text-base">
+                  Registration collects phone number or profile, password, password
+                  confirmation, and an 18+ user-agreement confirmation.
                 </p>
-                <ol className="mt-6 space-y-3 text-sm text-gray-200">
+                <ol className="mt-5 space-y-3 text-sm text-ink">
                   {REGISTER_STEPS.map((step, i) => (
                     <li key={step} className="flex gap-3">
-                      <span className="install-step__num h-8 w-8 shrink-0 text-sm">
-                        {i + 1}
-                      </span>
+                      <span className="install-step__num h-8 w-8 shrink-0 text-sm">{i + 1}</span>
                       <span className="pt-1">{step}</span>
                     </li>
                   ))}
@@ -299,7 +338,7 @@ export default function Home() {
                   href="/register"
                   className="mt-5 inline-block text-sm font-semibold text-accent underline-offset-4 hover:underline"
                 >
-                  Full BetAA register guide →
+                  Full VH777 register guide →
                 </Link>
               </div>
               <div className="order-1 md:order-2">
@@ -310,48 +349,35 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Deposit & Withdrawal */}
-      <section
-        id="wallet"
-        className="scroll-mt-24 border-y border-accent/10 bg-black/10 py-16 md:py-20"
-      >
-        <div className="container mx-auto px-4 md:px-8">
+      <section id="wallet" className="scroll-mt-20 border-y border-line bg-white px-4 py-10 md:px-8 md:py-16">
+        <div className="mx-auto max-w-6xl">
           <div className="mx-auto max-w-2xl text-center">
             <p className="section-eyebrow">Wallet tools</p>
-            <h2 className="mt-4 font-display text-3xl font-bold md:text-4xl">
+            <h2 className="mt-3 font-display text-2xl font-bold text-ink md:text-4xl">
               {BRAND} Deposit and Withdrawal
             </h2>
-            <p className="mt-3 text-gray-300">
-              Funding and cash-out screens from the app are shown next to the steps
-              they support — the same intents users search when looking for betaa
-              deposit and withdrawal help.
+            <p className="mt-3 text-muted">
+              Funding and cash-out screens from the Pakistan app are shown next to
+              the steps they support.
             </p>
           </div>
 
-          <div className="mt-12 space-y-10">
-            <article
-              id="deposit"
-              className="panel-card grid items-start gap-8 rounded-3xl p-6 md:grid-cols-[auto_1fr] md:p-8"
-            >
-              <div className="flex flex-col gap-5 sm:flex-row md:flex-col">
-                <PhoneScreenshot {...WALLET_SCREENSHOTS.depositOnline} caption />
-                <PhoneScreenshot {...WALLET_SCREENSHOTS.depositCrypto} caption />
-              </div>
+          <div className="mt-8 space-y-6">
+            <article className="panel-card grid items-start gap-6 rounded-3xl p-4 md:grid-cols-[auto_1fr] md:p-8">
+              <PhoneScreenshot {...WALLET_SCREENSHOTS.deposit} caption />
               <div>
-                <h3 className="font-display text-2xl font-bold text-accent">
+                <h3 className="font-display text-xl font-bold text-accent md:text-2xl">
                   How to Deposit in {BRAND}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-gray-300 md:text-base">
-                  The deposit flow shows online funding routes and crypto-style top-up
-                  options inside BetAA Game. Always match the amount and receiving
-                  details shown on screen before you send funds.
+                <p className="mt-3 text-sm leading-relaxed text-muted md:text-base">
+                  The deposit flow lists EasyPaisa QR, JazzCash and PK wallet. Always
+                  match the amount and receiving details shown on screen before you
+                  send funds.
                 </p>
-                <ol className="mt-6 space-y-3 text-sm text-gray-200">
+                <ol className="mt-5 space-y-3 text-sm text-ink">
                   {DEPOSIT_STEPS.map((step, i) => (
                     <li key={step} className="flex gap-3">
-                      <span className="install-step__num h-8 w-8 shrink-0 text-sm">
-                        {i + 1}
-                      </span>
+                      <span className="install-step__num h-8 w-8 shrink-0 text-sm">{i + 1}</span>
                       <span className="pt-1">{step}</span>
                     </li>
                   ))}
@@ -360,30 +386,25 @@ export default function Home() {
                   href="/deposit"
                   className="mt-5 inline-block text-sm font-semibold text-accent underline-offset-4 hover:underline"
                 >
-                  Full BetAA deposit guide →
+                  Full VH777 deposit guide →
                 </Link>
               </div>
             </article>
 
-            <article
-              id="withdraw"
-              className="panel-card grid items-start gap-8 rounded-3xl p-6 md:grid-cols-[1fr_auto] md:p-8"
-            >
+            <article className="panel-card grid items-start gap-6 rounded-3xl p-4 md:grid-cols-[1fr_auto] md:p-8">
               <div className="order-2 md:order-1">
-                <h3 className="font-display text-2xl font-bold text-accent">
+                <h3 className="font-display text-xl font-bold text-accent md:text-2xl">
                   How to Withdraw from {BRAND}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-gray-300 md:text-base">
-                  Withdrawal tools cover receiving-account binding, withdrawal password
-                  setup and the request-withdrawal form. Finish security details first
-                  so cash-out requests are less likely to stall.
+                <p className="mt-3 text-sm leading-relaxed text-muted md:text-base">
+                  Withdrawal tools cover receiving-account binding, a 6-digit
+                  withdrawal password and remaining turnover. Finish those checks
+                  before you expect a cash-out.
                 </p>
-                <ol className="mt-6 space-y-3 text-sm text-gray-200">
+                <ol className="mt-5 space-y-3 text-sm text-ink">
                   {WITHDRAW_STEPS.map((step, i) => (
                     <li key={step} className="flex gap-3">
-                      <span className="install-step__num h-8 w-8 shrink-0 text-sm">
-                        {i + 1}
-                      </span>
+                      <span className="install-step__num h-8 w-8 shrink-0 text-sm">{i + 1}</span>
                       <span className="pt-1">{step}</span>
                     </li>
                   ))}
@@ -392,12 +413,11 @@ export default function Home() {
                   href="/withdraw"
                   className="mt-5 inline-block text-sm font-semibold text-accent underline-offset-4 hover:underline"
                 >
-                  Full BetAA withdrawal guide →
+                  Full VH777 withdrawal guide →
                 </Link>
               </div>
-              <div className="order-1 flex flex-col gap-5 sm:flex-row sm:flex-wrap md:order-2 md:flex-col">
+              <div className="order-1 flex flex-col gap-4 sm:flex-row md:order-2 md:flex-col">
                 <PhoneScreenshot {...WALLET_SCREENSHOTS.receivingAccount} caption />
-                <PhoneScreenshot {...WALLET_SCREENSHOTS.withdrawPassword} caption />
                 <PhoneScreenshot {...WALLET_SCREENSHOTS.withdrawRequest} caption />
               </div>
             </article>
@@ -405,170 +425,116 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Premium payment promo */}
-      <section id="payment-promo" className="scroll-mt-24 py-16 md:py-20">
-        <div className="container mx-auto px-4 md:px-8">
-          <article className="panel-card mx-auto grid max-w-5xl items-center gap-8 rounded-[2rem] p-6 md:grid-cols-[auto_1fr] md:p-10">
-            <PhoneScreenshot
-              src={PAYMENT_PROMO.src}
-              alt={PAYMENT_PROMO.alt}
-              title={PAYMENT_PROMO.title}
-              width={PAYMENT_PROMO.width}
-              height={PAYMENT_PROMO.height}
-              caption
-            />
-            <div>
-              <p className="section-eyebrow">{PAYMENT_PROMO.eyebrow}</p>
-              <h2 className="mt-4 font-display text-3xl font-bold md:text-4xl">
-                {PAYMENT_PROMO.heading}
-              </h2>
-              <p className="mt-4 text-sm leading-relaxed text-gray-300 md:text-base">
-                {PAYMENT_PROMO.intro}
-              </p>
-              <ul className="mt-6 space-y-3 text-sm text-gray-200 md:text-base">
-                {PAYMENT_PROMO.benefits.map((benefit) => (
-                  <li key={benefit} className="flex gap-3">
-                    <span className="text-accent" aria-hidden="true">
-                      ✓
-                    </span>
-                    <span>{benefit}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-5 text-sm leading-relaxed text-gray-400">
-                {PAYMENT_PROMO.note}
-              </p>
-              <div className="mt-7">
-                <DownloadButton label={`Download ${BRAND_SHORT} APK`} />
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      {/* E. Features */}
-      <section id="features" className="scroll-mt-24 border-y border-accent/10 bg-black/10 py-16 md:py-20">
-        <div className="container mx-auto px-4 md:px-8">
+      <section id="lobby" className="scroll-mt-20 px-4 py-10 md:px-8 md:py-16">
+        <div className="mx-auto max-w-6xl">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="section-eyebrow">Verified in-app tools</p>
-            <h2 className="mt-4 font-display text-3xl font-bold md:text-4xl">
-              {BRAND} Features
+            <p className="section-eyebrow">Inside the menu</p>
+            <h2 className="mt-3 font-display text-2xl font-bold text-ink md:text-4xl">
+              {BRAND} lobby categories
             </h2>
-            <p className="mt-3 text-gray-300">
-              Features below are taken from actual BetAA screens — not invented
-              gameplay claims.
-            </p>
           </div>
-
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-            {FEATURES.map((feature) => (
-              <article key={feature.title} className="feature-card rounded-2xl p-5">
-                <div
-                  className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-accent/15 text-accent"
-                  aria-hidden="true"
-                >
-                  <FeatureIcon name={feature.icon} />
-                </div>
-                <h3 className="font-display text-lg font-bold text-white">
-                  {feature.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-gray-300">
-                  {feature.body}
-                </p>
+          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {LOBBY_CATEGORIES.map((item) => (
+              <article key={item.title} className="feature-card rounded-2xl p-4 md:p-5">
+                <h3 className="font-display text-lg font-bold text-accent">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{item.text}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* F. Download */}
-      <section
-        id="download"
-        className="scroll-mt-24 border-y border-accent/10 bg-black/10 py-16 md:py-20"
-      >
-        <div className="container mx-auto px-4 md:px-8">
-          <div className="panel-card mx-auto max-w-4xl rounded-[2rem] p-6 md:p-10">
-            <div className="text-center md:text-left">
-              <p className="section-eyebrow">Trusted download</p>
-              <h2 className="mt-3 font-display text-3xl font-bold">
-                {BRAND} APK Download
-              </h2>
-              <p className="mt-3 text-gray-300">
-                Get the BetAA Android package from the configured referral link on{" "}
-                {SITE_DOMAIN}. Version and exact file size are shown by the download
-                destination — this page does not invent those values.
-              </p>
-            </div>
-
-            <dl className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {APK_DETAILS.map((item) => (
-                <div
-                  key={item.label}
-                  className="rounded-2xl border border-white/10 bg-black/20 px-4 py-3"
-                >
-                  <dt className="text-xs uppercase tracking-wide text-accent">
-                    {item.label}
-                  </dt>
-                  <dd className="mt-1 font-semibold text-white">{item.value}</dd>
-                </div>
-              ))}
-            </dl>
-
-            <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <DownloadButton label={`Download ${BRAND_SHORT} APK`} />
-              <Link
-                href="/install"
-                className="text-sm font-semibold text-accent underline-offset-4 hover:underline"
-              >
-                View installation instructions →
-              </Link>
-            </div>
-            <p className="mt-4 text-center text-sm text-gray-400 md:text-left">
-              Prefer a long-form walkthrough? Read the{" "}
-              <Link
-                href="/download"
-                className="font-semibold text-accent underline-offset-4 hover:underline"
-              >
-                BetAA Game APK download guide
-              </Link>
-              .
+      <section id="offers" className="scroll-mt-20 border-y border-line bg-white px-4 py-10 md:px-8 md:py-16">
+        <div className="mx-auto max-w-6xl">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="section-eyebrow">Campaign screens</p>
+            <h2 className="mt-3 font-display text-2xl font-bold text-ink md:text-4xl">
+              {BRAND} bonuses and invite rewards
+            </h2>
+            <p className="mt-3 text-muted">
+              Treat every figure as a campaign display, not guaranteed cash. Turnover
+              rules decide whether bonus funds can be withdrawn.
             </p>
+          </div>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            {OFFER_CARDS.map((item) => (
+              <article key={item.title} className="panel-card flex gap-3 rounded-2xl p-3 md:p-4">
+                <div className="relative h-28 w-16 shrink-0 overflow-hidden rounded-xl border border-line md:h-36 md:w-20">
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    width={item.width}
+                    height={item.height}
+                    className="h-full w-full object-cover object-top"
+                    loading="lazy"
+                    sizes="80px"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <h3 className="font-display text-base font-bold text-ink md:text-lg">{item.title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-muted">{item.text}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p className="mt-6 text-center">
+            <Link
+              href="/blog/vh777-bonus-referral-guide"
+              className="text-sm font-semibold text-accent hover:underline"
+            >
+              VH777 bonus and referral guide →
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      <section id="features" className="scroll-mt-20 px-4 py-10 md:px-8 md:py-16">
+        <div className="mx-auto max-w-6xl">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="section-eyebrow">Verified in-app tools</p>
+            <h2 className="mt-3 font-display text-2xl font-bold text-ink md:text-4xl">
+              {BRAND} Features
+            </h2>
+            <p className="mt-3 text-muted">
+              Features below are taken from actual VH777 screens, not invented gameplay claims.
+            </p>
+          </div>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {FEATURES.map((feature) => (
+              <article key={feature.title} className="feature-card rounded-2xl p-4 md:p-5">
+                <h3 className="font-display text-lg font-bold text-ink">{feature.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{feature.body}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* G. Install */}
-      <section id="install" className="scroll-mt-24 py-16 md:py-20">
-        <div className="container mx-auto px-4 md:px-8">
+      <section id="install" className="scroll-mt-20 px-4 py-10 md:px-8 md:py-16">
+        <div className="mx-auto max-w-6xl">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="section-eyebrow">Android setup</p>
-            <h2 className="mt-4 font-display text-3xl font-bold md:text-4xl">
+            <p className="section-eyebrow">Android and iPhone setup</p>
+            <h2 className="mt-3 font-display text-2xl font-bold text-ink md:text-4xl">
               How to Install {BRAND}
             </h2>
-            <p className="mt-3 text-gray-300">
-              Follow these steps to install the BetAA Game APK safely on Android.
-            </p>
           </div>
 
-          <ol className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-5">
+          <ol className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-5">
             {DOWNLOAD_STEPS.map((step, index) => (
-              <li key={step} className="install-step panel-card rounded-2xl p-5">
-                <div className="mb-4 flex items-center justify-between">
-                  <span className="install-step__num">{index + 1}</span>
-                  <InstallIllustration step={index} />
-                </div>
-                <h3 className="font-display text-base font-bold text-white">
+              <li key={step} className="panel-card rounded-2xl p-4">
+                <span className="install-step__num">{index + 1}</span>
+                <h3 className="mt-3 font-display text-base font-bold text-ink">
                   Step {index + 1}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-gray-300">{step}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{step}</p>
               </li>
             ))}
           </ol>
 
-          <div className="mt-10 grid gap-6 lg:grid-cols-2">
-            <div className="panel-card rounded-2xl p-6">
+          <div className="mt-8 grid gap-4 lg:grid-cols-2">
+            <div className="panel-card rounded-2xl p-5">
               <h3 className="font-display text-xl font-bold text-accent">Install tips</h3>
-              <ul className="mt-4 space-y-3 text-sm text-gray-300">
+              <ul className="mt-4 space-y-3 text-sm text-muted">
                 {INSTALL_NOTES.map((note) => (
                   <li key={note} className="flex gap-2">
                     <span className="text-accent" aria-hidden="true">
@@ -579,232 +545,86 @@ export default function Home() {
                 ))}
               </ul>
             </div>
-            <div className="panel-card rounded-2xl p-6">
-              <h3 className="font-display text-xl font-bold text-accent">
-                App requirements
-              </h3>
+            <div className="panel-card rounded-2xl p-5">
+              <h3 className="font-display text-xl font-bold text-accent">App requirements</h3>
               <dl className="mt-4 space-y-3">
                 {SYSTEM_REQUIREMENTS.map((item) => (
                   <div
                     key={item.label}
-                    className="flex items-start justify-between gap-4 border-b border-white/10 pb-3 text-sm last:border-0"
+                    className="flex items-start justify-between gap-4 border-b border-line pb-3 text-sm last:border-0"
                   >
-                    <dt className="text-gray-400">{item.label}</dt>
-                    <dd className="text-right font-medium text-white">{item.value}</dd>
+                    <dt className="text-muted">{item.label}</dt>
+                    <dd className="text-right font-medium text-ink">{item.value}</dd>
                   </div>
                 ))}
               </dl>
             </div>
           </div>
-
-          <div className="mt-8 text-center">
-            <Link
-              href="/install"
-              className="text-sm font-semibold text-accent underline-offset-4 hover:underline"
-            >
-              Full how-to-install BetAA Game guide →
-            </Link>
-          </div>
         </div>
       </section>
 
-      {/* How-to guides teaser */}
-      <section
-        id="guides"
-        className="scroll-mt-24 border-y border-accent/10 bg-black/10 py-16 md:py-20"
-      >
-        <div className="container mx-auto px-4 md:px-8">
+      <section id="guides" className="scroll-mt-20 border-y border-line bg-white px-4 py-10 md:px-8 md:py-16">
+        <div className="mx-auto max-w-6xl">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="section-eyebrow">SERP-matched how-to pages</p>
-            <h2 className="mt-4 font-display text-3xl font-bold md:text-4xl">
+            <p className="section-eyebrow">How-to pages</p>
+            <h2 className="mt-3 font-display text-2xl font-bold text-ink md:text-4xl">
               {BRAND} How-to Guides
             </h2>
-            <p className="mt-3 text-gray-300">
-              Short branded URLs for the betaa queries people actually search:
-              download, install, register, login, deposit and withdrawal.
+            <p className="mt-3 text-muted">
+              Separate pages for the VH777 queries people search: download, install,
+              register, login, deposit and withdrawal.
             </p>
           </div>
-          <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {HOW_TO_GUIDES.map((guide) => (
               <Link
                 key={guide.slug}
                 href={guide.path}
-                className="panel-card group rounded-2xl p-5 transition hover:border-accent/40"
+                className="panel-card rounded-2xl p-5 transition hover:border-accent/40"
               >
-                <h3 className="font-display text-lg font-bold text-white group-hover:text-accent">
-                  {guide.h1}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-gray-300">
-                  {guide.intro}
-                </p>
+                <h3 className="font-display text-lg font-bold text-ink">{guide.h1}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{guide.intro}</p>
                 <span className="mt-4 inline-block text-sm font-semibold text-accent">
                   Open guide →
                 </span>
               </Link>
             ))}
           </div>
-          <div className="mt-8 text-center">
-            <Link
-              href="/blog"
-              className="rounded-xl border border-accent/30 bg-secondary/70 px-5 py-3 text-sm font-semibold text-accent transition hover:bg-card"
-            >
-              Also browse the BetAA blog
-            </Link>
-          </div>
         </div>
       </section>
 
-      {/* H. FAQ */}
-      <section id="faq" className="scroll-mt-24 py-16 md:py-20">
-        <div className="container mx-auto max-w-3xl px-4 md:px-8">
+      <section id="faq" className="scroll-mt-20 px-4 py-10 md:px-8 md:py-16">
+        <div className="mx-auto max-w-3xl">
           <div className="text-center">
             <p className="section-eyebrow">Help center</p>
-            <h2 className="mt-4 font-display text-3xl font-bold md:text-4xl">
+            <h2 className="mt-3 font-display text-2xl font-bold text-ink md:text-4xl">
               Frequently Asked Questions
             </h2>
-            <p className="mt-3 text-gray-300">
-              Straight answers about the BetAA Game APK, install, login, registration,
+            <p className="mt-3 text-muted">
+              Straight answers about the VH777 APK, install, login, registration,
               deposit and withdrawal.
             </p>
           </div>
-          <div className="mt-10">
+          <div className="mt-8">
             <FAQAccordion items={FAQS} />
           </div>
-          <div className="mt-10 flex justify-center">
+          <div className="mt-8 flex flex-col items-center gap-3">
             <DownloadButton />
+            <AffiliateNote className="text-center" />
           </div>
         </div>
       </section>
 
-      {/* Mobile sticky CTA */}
-      <div className="sticky-download-bar">
-        <div className="flex gap-1.5">
-          <DownloadButton
-            className="min-w-0 flex-1 justify-between"
-            label="Download"
-            meta="Get APK"
-          />
+      <div className="sticky-download-bar md:hidden">
+        <div className="flex gap-2">
+          <DownloadButton className="min-w-0 flex-1" label="Download" />
           <DownloadButton
             variant="play"
-            className="min-w-0 flex-1 justify-between"
+            className="min-w-0 flex-1"
             label="Play Now"
-            meta="Open app"
           />
         </div>
       </div>
     </>
   );
-}
-
-function FeatureIcon({ name }: { name: string }) {
-  const common = {
-    className: "h-6 w-6",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 2,
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-    viewBox: "0 0 24 24",
-  };
-
-  switch (name) {
-    case "lobby":
-      return (
-        <svg {...common}>
-          <rect x="3" y="3" width="7" height="7" rx="1.5" />
-          <rect x="14" y="3" width="7" height="7" rx="1.5" />
-          <rect x="3" y="14" width="7" height="7" rx="1.5" />
-          <rect x="14" y="14" width="7" height="7" rx="1.5" />
-        </svg>
-      );
-    case "auth":
-      return (
-        <svg {...common}>
-          <rect x="5" y="11" width="14" height="10" rx="2" />
-          <path d="M8 11V8a4 4 0 018 0v3" />
-        </svg>
-      );
-    case "mission":
-      return (
-        <svg {...common}>
-          <path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" />
-        </svg>
-      );
-    case "invite":
-      return (
-        <svg {...common}>
-          <path d="M17 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2" />
-          <circle cx="9" cy="7" r="4" />
-          <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
-        </svg>
-      );
-    case "deposit":
-      return (
-        <svg {...common}>
-          <rect x="2" y="5" width="20" height="14" rx="2" />
-          <path d="M2 10h20" />
-        </svg>
-      );
-    case "withdraw":
-      return (
-        <svg {...common}>
-          <path d="M12 3v12M8 11l4 4 4-4M4 21h16" />
-        </svg>
-      );
-    case "bonus":
-      return (
-        <svg {...common}>
-          <circle cx="12" cy="12" r="9" />
-          <path d="M12 3v18M3 12h18" />
-        </svg>
-      );
-    case "support":
-      return (
-        <svg {...common}>
-          <path d="M21 15a4 4 0 01-4 4H8l-5 3V7a4 4 0 014-4h10a4 4 0 014 4z" />
-        </svg>
-      );
-    default:
-      return (
-        <svg {...common}>
-          <circle cx="12" cy="12" r="9" />
-        </svg>
-      );
-  }
-}
-
-function InstallIllustration({ step }: { step: number }) {
-  const icons = [
-    <svg key="0" viewBox="0 0 48 48" className="h-10 w-10 text-accent" fill="none" aria-hidden="true">
-      <rect x="6" y="8" width="36" height="28" rx="4" stroke="currentColor" strokeWidth="2.5" />
-      <path d="M6 16h36" stroke="currentColor" strokeWidth="2.5" />
-      <circle cx="12" cy="12" r="1.5" fill="currentColor" />
-      <circle cx="17" cy="12" r="1.5" fill="currentColor" />
-    </svg>,
-    <svg key="1" viewBox="0 0 48 48" className="h-10 w-10 text-accent" fill="none" aria-hidden="true">
-      <path d="M24 10v20" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-      <path d="M16 24l8 8 8-8" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M12 36h24" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-    </svg>,
-    <svg key="2" viewBox="0 0 48 48" className="h-10 w-10 text-accent" fill="none" aria-hidden="true">
-      <circle cx="24" cy="24" r="6" stroke="currentColor" strokeWidth="2.5" />
-      <path
-        d="M24 8v4M24 36v4M8 24h4M36 24h4M12.5 12.5l2.8 2.8M32.7 32.7l2.8 2.8M12.5 35.5l2.8-2.8M32.7 15.3l2.8-2.8"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-      />
-    </svg>,
-    <svg key="3" viewBox="0 0 48 48" className="h-10 w-10 text-accent" fill="none" aria-hidden="true">
-      <rect x="12" y="6" width="24" height="36" rx="4" stroke="currentColor" strokeWidth="2.5" />
-      <path d="M18 24l4 4 8-8" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>,
-    <svg key="4" viewBox="0 0 48 48" className="h-10 w-10 text-accent" fill="none" aria-hidden="true">
-      <rect x="14" y="8" width="20" height="32" rx="4" stroke="currentColor" strokeWidth="2.5" />
-      <circle cx="24" cy="34" r="2" fill="currentColor" />
-      <path d="M20 16h8" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-    </svg>,
-  ];
-
-  return icons[step] ?? null;
 }

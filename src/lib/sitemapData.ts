@@ -1,8 +1,9 @@
 import { BLOG_POSTS } from "@/content/blogs";
 import { HOW_TO_GUIDES } from "@/content/guides";
+import { SITE_URL as HOME_SITE_URL } from "@/content/home";
 
-export const SITE_URL = "https://betaa-app.com.pk";
-export const LAST_MODIFIED = "2026-12-16";
+export const SITE_URL = HOME_SITE_URL;
+export const LAST_MODIFIED = "2026-12-20";
 
 export const SITEMAP_XML_HEADERS = {
   "Content-Type": "application/xml; charset=utf-8",
@@ -25,59 +26,44 @@ export type SitemapPage = {
 
 const HOME_IMAGES: SitemapImage[] = [
   {
-    path: "/assets/betaa-game-hero-logo.webp",
-    title: "BetAA Game hero logo",
-    caption: "BetAA Game official logo for betaa-app.com.pk",
+    path: "/assets/vh777-logo.webp",
+    title: "VH777 hero logo",
+    caption: "VH777 official logo for vh777.online",
   },
   {
-    path: "/assets/betaa-game-header-logo.webp",
-    title: "BetAA Game header logo",
-    caption: "BetAA Game transparent header logo used in site navigation",
+    path: "/assets/vh777-header-logo.png",
+    title: "VH777 header logo",
+    caption: "VH777 wordmark used in the vh777.online site header",
   },
   {
-    path: "/assets/betaa-game-home-lobby.webp",
-    title: "BetAA Game lobby",
-    caption: "BetAA Game home lobby with Hot, Slot, Fishing and Cards categories",
+    path: "/assets/VH777-game-menu.webp",
+    title: "VH777 lobby",
+    caption: "VH777 home lobby with Hot, Slot, Cards, Fishing and Sports",
   },
   {
-    path: "/assets/betaa-game-login.webp",
-    title: "BetAA Game login page",
-    caption: "BetAA Game Android login screen",
+    path: "/assets/VH777-game-login.webp",
+    title: "VH777 login page",
+    caption: "VH777 login screen",
   },
   {
-    path: "/assets/betaa-game-register.webp",
-    title: "BetAA Game registration page",
-    caption: "BetAA Game Android registration screen",
+    path: "/assets/VH777-game-register.webp",
+    title: "VH777 registration page",
+    caption: "VH777 registration screen",
   },
   {
-    path: "/assets/betaa-game-online-deposit.webp",
-    title: "BetAA Game online deposit",
-    caption: "BetAA Game online deposit funding options screen",
+    path: "/assets/VH777-game-deposit.webp",
+    title: "VH777 deposit",
+    caption: "VH777 deposit screen with EasyPaisa QR, JazzCash and PK wallet",
   },
   {
-    path: "/assets/betaa-game-crypto-deposit.webp",
-    title: "BetAA Game crypto deposit",
-    caption: "BetAA Game crypto-style deposit channel screen",
-  },
-  {
-    path: "/assets/betaa-game-request-withdrawal.webp",
-    title: "BetAA Game withdrawal request",
-    caption: "BetAA Game request withdrawal screen",
-  },
-  {
-    path: "/assets/betaa-game-free-draw-bonus.webp",
-    title: "BetAA Game free draw bonus",
-    caption: "BetAA Game free draw bonus promotional screen",
-  },
-  {
-    path: "/assets/betaa-game-premium-payment-service.webp",
-    title: "BetAA Game premium payment service",
-    caption: "BetAA Game NO Wallet premium payment exclusive rewards promo",
+    path: "/assets/VH777-game-withdrawal.webp",
+    title: "VH777 withdrawal",
+    caption: "VH777 request withdrawal screen",
   },
   {
     path: "/feature/og-image.webp",
-    title: "BetAA Game Open Graph image",
-    caption: "BetAA Game social share image for betaa-app.com.pk",
+    title: "VH777 Open Graph image",
+    caption: "VH777 social share image for vh777.online",
   },
 ];
 
@@ -112,7 +98,7 @@ export const SITEMAP_PAGES: SitemapPage[] = [
     path: `/blog/${post.slug}`,
     lastModified: post.dateModified,
     changeFrequency: "weekly" as const,
-    priority: 0.65,
+    priority: 0.7,
     images: [
       {
         path: post.heroImage,

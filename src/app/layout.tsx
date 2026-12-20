@@ -1,26 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit, Sora } from "next/font/google";
+import { Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
-import WebVitalsTracker from "@/components/WebVitalsTracker";
 import { BRAND, HOME_META, SITE_URL } from "@/content/home";
 
-const outfit = Outfit({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
   display: "swap",
-  variable: "--font-outfit",
+  variable: "--font-jakarta",
   preload: true,
 });
 
-const sora = Sora({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  weight: ["500", "600", "700"],
   display: "swap",
-  variable: "--font-sora",
+  variable: "--font-space",
   preload: true,
 });
 
@@ -29,7 +28,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   userScalable: true,
-  themeColor: "#121214",
+  themeColor: "#f4f7f2",
   viewportFit: "cover",
 };
 
@@ -41,17 +40,17 @@ export const metadata: Metadata = {
   },
   description: HOME_META.description,
   keywords: [
-    "betaa",
-    "BetAA",
-    "BetAA Game",
-    "BetAA Game APK",
-    "BetAA Download",
-    "BetAA Game Login",
-    "BetAA Game Register",
-    "BetAA Android",
-    "BetAA Game Pakistan",
+    "vh777",
+    "VH777",
+    "VH777 Game",
+    "VH777 APK",
+    "VH777 download",
+    "VH777 login",
+    "VH777 register",
+    "VH777 Pakistan",
+    "vh777.online",
   ],
-  authors: [{ name: "BetAA Game Guide" }],
+  authors: [{ name: "VH777 Guide" }],
   creator: BRAND,
   publisher: BRAND,
   robots: {
@@ -67,13 +66,13 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.ico?v=3", type: "image/x-icon", sizes: "any" },
-      { url: "/favicon.png?v=3", type: "image/png", sizes: "32x32" },
-      { url: "/icon-192.png?v=3", type: "image/png", sizes: "192x192" },
-      { url: "/icon-512.png?v=3", type: "image/png", sizes: "512x512" },
+      { url: "/favicon.ico?v=5", type: "image/x-icon", sizes: "any" },
+      { url: "/favicon-32x32.png?v=5", type: "image/png", sizes: "32x32" },
+      { url: "/icon-192.png?v=5", type: "image/png", sizes: "192x192" },
+      { url: "/icon-512.png?v=5", type: "image/png", sizes: "512x512" },
     ],
-    apple: [{ url: "/apple-touch-icon.png?v=3", sizes: "180x180", type: "image/png" }],
-    shortcut: [{ url: "/favicon.ico?v=3", type: "image/x-icon" }],
+    apple: [{ url: "/apple-touch-icon.png?v=5", sizes: "180x180", type: "image/png" }],
+    shortcut: [{ url: "/favicon.ico?v=5", type: "image/x-icon" }],
   },
   alternates: {
     canonical: SITE_URL,
@@ -83,14 +82,14 @@ export const metadata: Metadata = {
     description: HOME_META.description,
     url: SITE_URL,
     siteName: BRAND,
-    locale: "en_US",
+    locale: "en_PK",
     type: "website",
     images: [
       {
         url: `${SITE_URL}/feature/og-image.webp`,
-        width: 1024,
-        height: 1024,
-        alt: "BetAA Game APK download — official branding for betaa-app.com.pk",
+        width: 1200,
+        height: 630,
+        alt: "VH777 APK Download Pakistan 2026 on vh777.online",
       },
     ],
   },
@@ -101,14 +100,15 @@ export const metadata: Metadata = {
     images: [
       {
         url: `${SITE_URL}/feature/twitter-card.webp`,
-        width: 1024,
-        height: 1024,
-        alt: "BetAA Game Android APK promotional card",
+        width: 1200,
+        height: 630,
+        alt: "VH777 APK Download Pakistan promotional card",
       },
     ],
   },
   applicationName: BRAND,
   category: "Gaming",
+  manifest: "/manifest.json",
 };
 
 export default function RootLayout({
@@ -117,30 +117,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${outfit.variable} ${sora.variable}`} suppressHydrationWarning>
-      <head>
-        <meta name="mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-        <link rel="icon" href="/favicon.ico?v=3" type="image/x-icon" sizes="any" />
-        <link rel="icon" href="/favicon.png?v=3" type="image/png" sizes="32x32" />
-        <link rel="icon" href="/icon-192.png?v=3" type="image/png" sizes="192x192" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" sizes="180x180" />
-      </head>
+    <html lang="en" className={`${jakarta.variable} ${spaceGrotesk.variable}`} suppressHydrationWarning>
       <body
-        className={`${outfit.className} flex min-h-screen flex-col bg-primary text-white antialiased`}
+        className={`${jakarta.className} flex min-h-screen flex-col bg-primary text-ink antialiased`}
         suppressHydrationWarning
       >
-        <div className="betaa-atmosphere" aria-hidden="true">
-          <div className="betaa-atmosphere__base" />
-          <div className="betaa-atmosphere__glow" />
-          <div className="betaa-atmosphere__noise" />
-        </div>
-
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+        <div className="vh-atmosphere" aria-hidden="true" />
         <Header />
-        <main className="relative z-10 flex-1 pb-20 md:pb-0">{children}</main>
+        <main id="main" className="relative z-10 flex-1 pb-20 md:pb-0">
+          {children}
+        </main>
         <Footer />
         <ScrollToTop />
-        <WebVitalsTracker />
 
         <Script
           id="organization-schema"
@@ -151,9 +142,9 @@ export default function RootLayout({
               "@type": "Organization",
               name: BRAND,
               url: SITE_URL,
-              logo: `${SITE_URL}/assets/betaa-game-hero-logo.webp`,
+              logo: `${SITE_URL}/assets/vh777-logo.webp`,
               description:
-                "BetAA Game Android APK guide with verified screenshots, login and registration help, deposit and withdrawal walkthroughs, and install instructions for Pakistan.",
+                "Independent VH777 guide for Pakistan covering APK download, register, login, EasyPaisa and JazzCash deposits, and PKR withdrawals.",
             }),
           }}
         />
@@ -165,15 +156,15 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "SoftwareApplication",
-              name: BRAND,
-              operatingSystem: "Android",
+              name: "VH777 Game",
+              operatingSystem: "Android, iOS web app",
               applicationCategory: "GameApplication",
               offers: {
                 "@type": "Offer",
                 price: "0",
                 priceCurrency: "PKR",
               },
-              image: `${SITE_URL}/assets/betaa-game-hero-logo.webp`,
+              image: `${SITE_URL}/assets/vh777-logo.webp`,
               url: SITE_URL,
             }),
           }}

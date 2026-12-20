@@ -1,285 +1,320 @@
-export const DOWNLOAD_URL = "https://www.link-betaa.com/?dl=57fsn1";
+export const DOWNLOAD_URL = "https://baji321.club/?dl=dsgzbk";
 
-export const SITE_DOMAIN = "betaa-app.com.pk";
+export const SITE_DOMAIN = "vh777.online";
 export const SITE_URL = `https://${SITE_DOMAIN}`;
-export const BRAND = "BetAA Game";
-export const BRAND_SHORT = "BetAA";
-export const KEYWORD = "betaa";
+export const BRAND = "VH777";
+export const BRAND_SHORT = "VH777";
+export const KEYWORD = "vh777";
+export const SUPPORT_EMAIL = "support@vh777.online";
 
 export const HOME_META = {
-  title: "BetAA Game APK Download – Official BetAA Android App Guide",
+  title: "VH777 APK Download Pakistan 2026",
   description:
-    "Download BetAA Game APK for Android in Pakistan. Step-by-step BetAA login, register, deposit, withdrawal, lobby screenshots and install guide on betaa-app.com.pk.",
+    "VH777 APK download for Pakistan. Register, login, deposit with EasyPaisa QR, JazzCash and PK wallet, then withdraw in PKR. Independent guide on vh777.online. 18+ only.",
 };
 
-/** Only include APK facts that are verified. Do not invent version or file size. */
+/** Only include APK facts that are verified from the Pakistan app screens. */
 export const APK_DETAILS = [
-  { label: "App Name", value: "BetAA Game" },
-  { label: "Platform", value: "Android" },
-  { label: "Category", value: "Mobile Game Hub" },
+  { label: "App Name", value: "VH777 Game" },
+  { label: "Also searched as", value: "vh777, VH 777, VH777 APK" },
+  { label: "Platform", value: "Android APK and iPhone Home Screen" },
+  { label: "Category", value: "Slots, Cards, Mini Games, Fishing, Lottery, Sports" },
   { label: "Region focus", value: "Pakistan" },
-  { label: "Download", value: "Official referral link" },
-  { label: "Price", value: "Free APK download" },
+  { label: "Deposit methods", value: "EasyPaisa QR, JazzCash, PK wallet" },
+  { label: "Withdraw methods", value: "EasyPaisa, JazzCash, PKpay, Bank (PKR)" },
+  { label: "Price", value: "Free to download" },
+  { label: "Age", value: "18+ only" },
 ] as const;
 
 export const FEATURES = [
   {
-    title: "Multi-Category Game Lobby",
-    body: "The BetAA Game home lobby organizes Hot, Mini Games, Slot, Fishing, Cards and more in one place, so you can move between rooms without leaving the app shell.",
+    title: "One lobby for several categories",
+    body: "The side menu groups Hot, Slot, Cards, Mini Games, Fishing, Lottery and Sports, with Offer Center tiles for Event, Mission, Spins and VIP.",
     icon: "lobby",
   },
   {
-    title: "Phone Login & Registration",
-    body: "Create or reopen an account with a mobile number. BetAA supports password-based signup and login, optional referral codes, and clear 18+ confirmation on the register screen.",
+    title: "Phone or profile login",
+    body: "Register and login accept a phone number or profile plus a password. Register also asks you to confirm the password and the 18+ user agreement.",
     icon: "auth",
   },
   {
-    title: "Invite & Free Draw Bonus",
-    body: "Invite tools and free-draw bonus surfaces appear inside BetAA Game so referral progress and promotional draws stay connected to your account activity.",
-    icon: "invite",
-  },
-  {
-    title: "Online & Crypto Deposit",
-    body: "In-app deposit screens show online funding routes and crypto-style top-up options. Always confirm the amount and receiving details shown in the app before sending funds.",
+    title: "EasyPaisa, JazzCash and PK wallet",
+    body: "The deposit screen lists EasyPaisa QR, JazzCash and PK wallet. Amount tiles currently run from Rs 100 to Rs 50,000. Confirm the live range before you pay.",
     icon: "deposit",
   },
   {
-    title: "Withdrawal Controls",
-    body: "BetAA Game includes receiving-account binding, withdrawal password setup and a request-withdrawal flow so cash-out details stay inside your profile settings.",
+    title: "Withdrawal password and receiving account",
+    body: "Cashout asks for a separate 6-digit withdrawal password and a receiving account in your own name: PKpay, EasyPaisa, JazzCash or Bank (PKR).",
     icon: "withdraw",
   },
   {
-    title: "Message Center Support",
-    body: "The message center keeps platform notices, deposit guidelines, support details and account alerts visible without leaving BetAA Game.",
-    icon: "support",
-  },
-  {
-    title: "Registration Success Flow",
-    body: "After signup, BetAA shows a clear registration-successful state so you know the account was created before you move into login or first deposit.",
+    title: "Turnover before cashout",
+    body: "The withdraw page can show Withdrawable 0.00 while Remaining Turnover is still open. Valid bets may take about 10 minutes to count.",
     icon: "mission",
   },
   {
-    title: "Pakistan-Ready Wallet Tools",
-    body: "Wallet screens are built around the same deposit and withdrawal patterns Pakistani users search for — online channels, receiving accounts and password-protected cash-outs.",
+    title: "Message Center support",
+    body: "Support, Notice and Marquee sit in one inbox. Use in-app customer service for deposit or cashout tickets instead of random WhatsApp numbers.",
+    icon: "support",
+  },
+  {
+    title: "Offers with visible rules",
+    body: "Download gift, registration gift, task center, lucky draw, invite wheel and mission lucky wheel all appear on real screens. Amounts change and usually need turnover.",
     icon: "bonus",
+  },
+  {
+    title: "Invite and share tools",
+    body: "The menu includes Share and Invite. A referral opened before registration can attach an invitation. Rewards depend on the live invite rules.",
+    icon: "invite",
   },
 ] as const;
 
 export const DOWNLOAD_STEPS = [
-  "Open betaa-app.com.pk on your Android browser and tap Download APK.",
-  "Allow the file to finish saving, then open the downloaded BetAA Game package.",
-  "If Android asks, enable Install unknown apps for your browser or files app.",
-  "Confirm Install, wait for setup to finish, then open BetAA Game.",
-  "Register a new account or log in with your existing phone number.",
+  "Open vh777.online on your phone and tap Download VH777. That button is an affiliate partner link.",
+  "On Android, wait for the file to finish, then open the downloaded package.",
+  "If Android asks, allow installs from that browser or files app for this install only.",
+  "Confirm Install, wait for setup to finish, then open the app.",
+  "On iPhone, open the same partner link in Safari, tap Share, then Add to Home Screen.",
 ] as const;
 
 export const INSTALL_NOTES = [
-  "Use only the Download APK button on this site to avoid renamed clone files.",
+  "Use the Download button on this site instead of an APK forwarded on WhatsApp or Telegram.",
   "If installation is blocked, open Settings → Apps → Special access → Install unknown apps.",
-  "After install, grant only the permissions required for normal app use.",
+  "Grant only the permissions required for normal app use.",
   "Remove temporary install-from-unknown-sources permission once setup is done.",
-  "Return here when you need the same trusted BetAA Game download source again.",
+  "iPhone users should not try to install an Android APK. Use Add to Home Screen instead.",
 ] as const;
 
 export const SYSTEM_REQUIREMENTS = [
-  { label: "Platform", value: "Android smartphone or tablet" },
+  { label: "Android", value: "Smartphone or tablet that can install an APK" },
+  { label: "iPhone", value: "Safari Add to Home Screen" },
   { label: "Network", value: "Stable Wi-Fi or mobile data" },
-  { label: "Storage", value: "Enough free space for the APK and cache" },
-  { label: "Account", value: "Active mobile number for registration or login" },
+  { label: "Account", value: "Phone number or profile plus a password" },
+  { label: "Wallet", value: "Own EasyPaisa, JazzCash, PKpay or bank account for cashout" },
   { label: "Age", value: "18+ / follow rules that apply to you" },
 ] as const;
 
 export const REGISTER_STEPS = [
-  "Open BetAA Game and select the Register tab.",
-  "Enter your phone number with the correct country code.",
-  "Create a password and confirm it on the register form.",
-  "Add a referral code if you have one — the field appears during signup.",
-  "Confirm you are over 18, agree to the user agreement, then tap Register.",
+  "Open the app and tap Register.",
+  "Enter your phone number or profile in the first field.",
+  "Set a password, watch the strength meter, then confirm the same password.",
+  "Leave the User Agreement checked only if you are 18 or older.",
+  "Tap Register. A success popup may offer a first-deposit gift you can close.",
 ] as const;
 
 export const LOGIN_STEPS = [
-  "Launch BetAA Game and open the Login tab.",
-  "Enter the same phone number used at registration.",
-  "Enter your password and submit the login form.",
-  "Optionally enable remember-account options if shown on screen.",
-  "Use customer service or forgot-password help if you need to recover access.",
+  "Open the app and choose Login.",
+  "Enter the same phone number or profile used at registration.",
+  "Enter your password. Use the eye icon if you need to check what you typed.",
+  "Tap Login. Keep Remember password off on a shared phone.",
+  "Use Forgot Password or Customer Service on the same card if access fails.",
 ] as const;
 
 export const DEPOSIT_STEPS = [
-  "Open Deposit from the BetAA Game home or wallet area.",
-  "Choose an online deposit channel or a crypto-style option shown in the app.",
-  "Select or enter the amount you want to add.",
-  "Confirm the payer details exactly as displayed on screen.",
-  "Complete payment and wait for the balance to refresh before playing.",
+  "Log in and tap Deposit in the header.",
+  "Choose EasyPaisa QR, JazzCash or PK wallet from the methods shown.",
+  "Pick a preset amount or type a custom figure inside the live min and max.",
+  "Pay only the QR or wallet details shown on that order.",
+  "Return to the app, refresh the balance, and keep the receipt until credit appears.",
 ] as const;
 
 export const WITHDRAW_STEPS = [
-  "Bind or review your receiving account details in BetAA Game settings.",
-  "Set a withdrawal password if the security screen asks for one.",
-  "Open Request Withdrawal and enter an allowed cash-out amount.",
-  "Confirm the request and keep the app online until the status updates.",
-  "Check Message Center if a withdrawal needs extra review.",
+  "Set a 6-digit withdrawal password if the app asks for one.",
+  "Add a receiving account in your own name: PKpay, EasyPaisa, JazzCash or Bank (PKR).",
+  "Open Request withdrawal and compare Withdrawable balance with Remaining Turnover.",
+  "Enter an allowed amount and tap Confirm withdrawal once.",
+  "Wait for review. Betting tasks must be completed first, and valid-bet counting can take about 10 minutes.",
 ] as const;
 
 export const ABOUT_PARAGRAPHS = [
-  "BetAA Game is an Android mobile game hub popular with users searching for betaa in Pakistan. The home lobby groups Hot, Mini Games, Slot, Fishing, Cards and related rooms under one dark-themed interface with green action accents and a clear Deposit entry.",
-  "Account access is handled through phone-based registration and login. Inside the app you will also find invite and free-draw bonus surfaces, online and crypto-style deposit channels, receiving-account binding, withdrawal password controls, request-withdrawal forms and a message center for support and platform notices.",
-  "This site — betaa-app.com.pk — is dedicated exclusively to the BetAA Game APK experience: verified screenshots, download guidance, install help, login and register walkthroughs, and wallet guides without unrelated game directories or filler content.",
+  "VH777, also searched as vh777 or VH777 Game, is a mobile gaming lobby used in Pakistan for slots, cards, mini games, fishing, lottery-style titles and sports. Players register with a phone number or profile, then manage a PKR balance.",
+  "The Pakistan screens in this guide use EasyPaisa QR, JazzCash and PK wallet for deposits, and PKpay, EasyPaisa, JazzCash or Bank (PKR) for withdrawals. That is different from Bangladesh pages that talk about bKash, Nagad and taka under a similar name.",
+  "vh777.online is an independent guide. It explains download, register, login, deposit and withdrawal steps. It does not operate the games, hold player balances, or promise winnings. Download and Play buttons open an affiliate partner link.",
 ] as const;
 
 export const FAQS = [
   {
-    q: "What is BetAA Game?",
-    a: "BetAA Game is an Android mobile game application with a dark lobby that groups Hot, Mini Games, Slot, Fishing, Cards and related rooms, plus account tools for login, registration, deposits, withdrawals and invites.",
+    q: "What is VH777?",
+    a: "VH777 is a mobile gaming lobby used in Pakistan for slots, cards, mini games, fishing, lottery-style titles and sports. Players register with a phone number or profile, then manage a PKR balance.",
   },
   {
-    q: "How do I download the BetAA Game APK?",
-    a: "Open betaa-app.com.pk, tap the Download APK button, wait for the file to save, then open it on your Android device. Prefer this site over random renamed packages shared in chats.",
+    q: "How do I download the VH777 APK?",
+    a: "Open vh777.online, tap Download VH777, then install the Android package if your phone asks for permission. iPhone users add the app to the Home Screen from Safari. The download button is an affiliate partner link.",
   },
   {
-    q: "How do I install BetAA Game?",
-    a: "After the APK downloads, allow installs from your browser if Android prompts you, tap Install, then open the app. Detailed steps are listed in the How to Install BetAA Game section on this page.",
+    q: "How do I register on VH777?",
+    a: "Open Register, enter your phone number or profile, set and confirm a password, confirm you are 18 or older, and submit. A referral link can attach an invitation when you open the app for the first time.",
   },
   {
-    q: "Is BetAA Game available for Android?",
-    a: "Yes. The screenshots and install flow on this site are for the Android BetAA Game APK. Use an Android phone or tablet, or an Android emulator on PC if you prefer a larger screen.",
+    q: "How do I log in to VH777?",
+    a: "Open Login, enter the phone number or profile and password, then tap Login. Use Forgot Password on the same screen if you cannot sign in. Google quick login is also shown on the login panel.",
   },
   {
-    q: "How do I log in to BetAA Game?",
-    a: "Open the app, choose Login, enter your registered phone number, then sign in with your password. Use recovery links on the login screen if you need help getting back into the account.",
+    q: "How do I deposit money in VH777?",
+    a: "Log in, open Deposit, choose EasyPaisa QR, JazzCash or PK wallet, pick an amount, and complete the payment shown in the app. The deposit screen currently shows a range of Rs 100 to Rs 50,000. Confirm the live limits before you pay.",
   },
   {
-    q: "How do I register on BetAA Game?",
-    a: "Select Register, enter a phone number, set a password, optionally paste a referral code, confirm the age agreement, and tap Register.",
+    q: "How do I withdraw from VH777?",
+    a: "Set a withdrawal password, add a receiving account in your own name, check that withdrawable balance and remaining turnover allow a cashout, then submit the request. The withdraw screen says betting tasks must be completed first.",
   },
   {
-    q: "What are the BetAA Game app requirements?",
-    a: "You need an Android device, a stable internet connection, enough storage for the APK, and a working mobile number for registration or login. Exact package size and version appear on the download destination and are not invented on this page.",
+    q: "Is VH777 free to download?",
+    a: "Yes. Downloading and registering does not require a fee. Real-money play is optional and can result in loss. Bonuses shown in the app are promotional and follow the rules on that offer.",
   },
   {
-    q: "How do I deposit in BetAA Game?",
-    a: "Open Deposit in the app, choose an online or crypto-style channel shown on screen, enter the amount, confirm the details displayed in BetAA Game, then wait for the balance refresh.",
+    q: "Is VH777 on Google Play or the App Store?",
+    a: "VH777 is distributed outside the main app stores. Android users install an APK from a trusted link. iPhone users follow Add to Home Screen. Avoid modified APK files.",
   },
   {
-    q: "How do I withdraw from BetAA Game?",
-    a: "Bind a receiving account, set a withdrawal password if asked, open Request Withdrawal, enter an allowed amount, and confirm. Check Message Center if the request needs review.",
+    q: "What should I do if a VH777 deposit is not credited?",
+    a: "Confirm the wallet payment succeeded, wait and refresh the balance, then contact in-app Customer Service with the amount, time, method and transaction proof. Never send a second payment to a private number.",
   },
   {
-    q: "Is BetAA Game on the Google Play Store?",
-    a: "BetAA Game is distributed as an Android APK through the referral download linked from this site. Always install from the trusted Download APK button on betaa-app.com.pk rather than unknown file-sharing posts.",
+    q: "Are the download buttons affiliate links?",
+    a: "Yes. Download VH777 and Play Now open an external affiliate partner link. This site is an independent guide, not the game operator.",
   },
 ] as const;
 
 export const GALLERY_SCREENSHOTS = [
   {
-    src: "/assets/betaa-game-home-lobby.webp",
-    alt: "BetAA Game home lobby with Hot, Mini Games, Slot, Fishing and Cards categories",
-    title: "Game Lobby",
-    width: 595,
+    src: "/assets/VH777-game-menu.webp",
+    alt: "VH777 lobby menu with slots, cards, fishing and sports",
+    title: "Lobby menu",
+    width: 581,
     height: 1024,
   },
   {
-    src: "/assets/betaa-game-free-draw-bonus.webp",
-    alt: "BetAA Game free draw bonus promotional screen",
-    title: "Free Draw Bonus",
-    width: 608,
+    src: "/assets/VH777-game-deposit.webp",
+    alt: "VH777 deposit screen with EasyPaisa QR, JazzCash and PK wallet",
+    title: "Deposit",
+    width: 854,
+    height: 1504,
+  },
+  {
+    src: "/assets/VH777-game-register.webp",
+    alt: "VH777 register screen with phone number and password",
+    title: "Register",
+    width: 581,
     height: 1024,
   },
   {
-    src: "/assets/betaa-game-message-center.webp",
-    alt: "BetAA Game message center with support and platform notices",
-    title: "Message Center",
-    width: 595,
+    src: "/assets/VH777-game-login.webp",
+    alt: "VH777 login screen with phone or profile and password",
+    title: "Login",
+    width: 581,
     height: 1024,
   },
   {
-    src: "/assets/betaa-game-registration-success.webp",
-    alt: "BetAA Game registration successful confirmation screen",
-    title: "Registration Success",
-    width: 613,
+    src: "/assets/VH777-game-withdrawal.webp",
+    alt: "VH777 withdrawal screen showing turnover before cashout",
+    title: "Withdraw",
+    width: 854,
+    height: 1504,
+  },
+  {
+    src: "/assets/VH777-game-lucky-wheel.webp",
+    alt: "VH777 mission lucky wheel and lucky points",
+    title: "Lucky wheel",
+    width: 581,
     height: 1024,
   },
   {
-    src: "/assets/betaa-game-premium-payment-service.webp",
-    alt: "BetAA Game NO Wallet premium payment service exclusive rewards promo",
-    title: "Premium Payment Promo",
-    width: 640,
-    height: 1493,
+    src: "/assets/VH777-game-message-center.webp",
+    alt: "VH777 message center and 24/7 customer service",
+    title: "Support",
+    width: 854,
+    height: 1504,
   },
 ] as const;
 
 export const AUTH_SCREENSHOTS = {
   login: {
-    src: "/assets/betaa-game-login.webp",
-    alt: "BetAA Game login page with phone number and password fields",
-    title: "BetAA Game Login Page",
-    width: 613,
+    src: "/assets/VH777-game-login.webp",
+    alt: "VH777 login page with phone or profile and password fields",
+    title: "VH777 Login",
+    width: 581,
     height: 1024,
   },
   register: {
-    src: "/assets/betaa-game-register.webp",
-    alt: "BetAA Game registration page with phone number, password and referral code fields",
-    title: "BetAA Game Registration Page",
-    width: 613,
+    src: "/assets/VH777-game-register.webp",
+    alt: "VH777 registration page with phone or profile, password and 18+ agreement",
+    title: "VH777 Register",
+    width: 581,
     height: 1024,
   },
 } as const;
 
 export const WALLET_SCREENSHOTS = {
-  depositOnline: {
-    src: "/assets/betaa-game-online-deposit.webp",
-    alt: "BetAA Game online deposit screen with funding channels and amount options",
-    title: "Online Deposit",
-    width: 880,
-    height: 1514,
-  },
-  depositCrypto: {
-    src: "/assets/betaa-game-crypto-deposit.webp",
-    alt: "BetAA Game crypto-style deposit channel screen",
-    title: "Crypto Deposit",
-    width: 880,
-    height: 1514,
+  deposit: {
+    src: "/assets/VH777-game-deposit.webp",
+    alt: "VH777 deposit screen with EasyPaisa QR, JazzCash, PK wallet and amount tiles",
+    title: "Deposit",
+    width: 854,
+    height: 1504,
   },
   withdrawRequest: {
-    src: "/assets/betaa-game-request-withdrawal.webp",
-    alt: "BetAA Game request withdrawal screen for cash-out amounts",
+    src: "/assets/VH777-game-withdrawal.webp",
+    alt: "VH777 request withdrawal screen with remaining turnover",
     title: "Request Withdrawal",
-    width: 880,
-    height: 1514,
+    width: 854,
+    height: 1504,
   },
   withdrawPassword: {
-    src: "/assets/betaa-game-withdrawal-password.webp",
-    alt: "BetAA Game withdrawal password security setup screen",
+    src: "/assets/VH777-game-withdrawal-password.webp",
+    alt: "VH777 withdrawal password setup with 6-digit PIN boxes",
     title: "Withdrawal Password",
-    width: 880,
-    height: 1514,
+    width: 854,
+    height: 1504,
   },
   receivingAccount: {
-    src: "/assets/betaa-game-receiving-account.webp",
-    alt: "BetAA Game receiving account binding screen for withdrawals",
+    src: "/assets/VH777-game-receiving-account.webp",
+    alt: "VH777 receiving account screen for PKpay, EasyPaisa, JazzCash or bank",
     title: "Receiving Account",
-    width: 880,
-    height: 1514,
+    width: 854,
+    height: 1504,
   },
 } as const;
 
-/** Official BetAA NO° Wallet payment promo creative */
-export const PAYMENT_PROMO = {
-  src: "/assets/betaa-game-premium-payment-service.webp",
-  alt: "BetAA Game premium payment service promo for NO Wallet exclusive rewards",
-  title: "Premium Payment Service",
-  width: 640,
-  height: 1493,
-  eyebrow: "NO° Wallet · BetAA",
-  heading: "Premium Payment Service — Exclusive Member Rewards",
-  intro:
-    "Enjoy easy, fast deposits and withdrawals with NO° Wallet inside BetAA Game. The promo creative highlights five exclusive member benefits for eligible users.",
-  benefits: [
-    "Deposit rewards up to Rs 58,888",
-    "Withdrawal rewards up to Rs 58,888",
-    "Daily deposit ranking rewards up to Rs 888,888",
-    "Extra 3% deposit bonus on eligible NO° Wallet deposits",
-    "24/7 transactions — anytime, anywhere",
-  ],
-  note: "Review the details and terms of each promotion inside BetAA Game. Offers can change; always follow what the live app shows.",
-} as const;
+export const OFFER_CARDS = [
+  {
+    title: "Registration gift",
+    text: "After a successful register, the app can show a first-deposit gift and a Deposit Now button. You can close it.",
+    src: "/assets/VH777-game-registration-bonus.webp",
+    alt: "VH777 registration bonus popup with first deposit offer",
+    width: 581,
+    height: 1024,
+  },
+  {
+    title: "Task center",
+    text: "New-member tasks include sign up, mobile SMS verification, and saving a desktop shortcut.",
+    src: "/assets/VH777-game-task-center.webp",
+    alt: "VH777 task center with sign up, SMS verification and desktop shortcut tasks",
+    width: 581,
+    height: 1024,
+  },
+  {
+    title: "Download gift",
+    text: "A download prompt can advertise an instant gift and a daily gift pack. Read the live terms first.",
+    src: "/assets/VH777-game-download-app-bonus.webp",
+    alt: "VH777 download app bonus popup",
+    width: 581,
+    height: 1024,
+  },
+  {
+    title: "Invite wheel",
+    text: "The invite panel shows free draws, an invitation code, and subordinates. Rewards depend on qualifying activity.",
+    src: "/assets/VH777-game-invite-bonus-wheel.webp",
+    alt: "VH777 invite bonus wheel with invitation code",
+    width: 581,
+    height: 1024,
+  },
+] as const;
+
+export const LOBBY_CATEGORIES = [
+  { title: "Hot", text: "The default shelf for titles the lobby is pushing right now." },
+  { title: "Slot", text: "Reel games opened from the Slot tile. Results are chance-based." },
+  { title: "Cards", text: "Card tables grouped together so you can switch without leaving the app." },
+  { title: "Mini Games", text: "Short rounds for players who want a quick session." },
+  { title: "Fishing", text: "Arcade fishing titles listed beside the other lobby categories." },
+  { title: "Lottery & Sports", text: "Lottery-style games and a Sports tile sit in the same menu." },
+] as const;

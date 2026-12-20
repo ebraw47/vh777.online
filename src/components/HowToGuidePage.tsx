@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Script from "next/script";
+import AffiliateNote from "@/components/AffiliateNote";
 import DownloadButton from "@/components/DownloadButton";
 import {
   BRAND,
@@ -85,47 +86,48 @@ export default function HowToGuidePage({ guide }: HowToGuidePageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(webpageSchema) }}
       />
 
-      <article className="container mx-auto max-w-3xl px-4 py-12 md:px-8 md:py-16">
-        <nav className="text-sm text-gray-400">
+      <article className="mx-auto max-w-3xl px-4 py-8 md:px-8 md:py-14">
+        <nav className="text-sm text-muted">
           <Link href="/" className="hover:text-accent">
             Home
           </Link>
           <span className="mx-2">/</span>
-          <span className="text-gray-300">{guide.h1}</span>
+          <span className="text-ink">{guide.h1}</span>
         </nav>
 
-        <header className="mt-6">
+        <header className="mt-5">
           <p className="section-eyebrow">{BRAND} how-to</p>
-          <h1 className="mt-4 font-display text-3xl font-bold leading-tight md:text-4xl">
+          <h1 className="mt-3 font-display text-[1.7rem] font-bold leading-tight text-ink md:text-4xl">
             {guide.h1}
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-gray-300 md:text-lg">
+          <p className="mt-3 text-base leading-relaxed text-muted md:text-lg">
             {guide.intro}
           </p>
           <time
             dateTime={guide.dateModified}
-            className="mt-4 block text-sm font-semibold text-accent"
+            className="mt-3 block text-sm font-semibold text-accent"
           >
             Updated {guide.dateModified}
           </time>
         </header>
 
-        <div className="mt-8 overflow-hidden rounded-3xl border border-accent/20 bg-black/20">
+        <div className="mt-6 overflow-hidden rounded-3xl border border-line bg-white p-3">
           <Image
             src={guide.heroImage}
             alt={guide.heroAlt}
             width={guide.heroWidth}
             height={guide.heroHeight}
-            className="mx-auto h-auto max-h-[520px] w-auto object-contain"
+            className="mx-auto h-auto max-h-[420px] w-auto object-contain"
             priority
           />
         </div>
 
-        <div className="mt-8">
-          <DownloadButton label={guide.ctaLabel} />
+        <div className="mt-6">
+          <DownloadButton label={guide.ctaLabel} className="w-full sm:w-auto" />
+          <AffiliateNote className="mt-3" />
         </div>
 
-        <div className="prose-blog mt-10 space-y-8">
+        <div className="prose-blog mt-8 space-y-8">
           {guide.sections.map((section) => (
             <section key={section.heading}>
               <h2>{section.heading}</h2>
@@ -156,8 +158,8 @@ export default function HowToGuidePage({ guide }: HowToGuidePageProps) {
               <h2>{BRAND} FAQ for this guide</h2>
               <div className="mt-4 space-y-4">
                 {guide.faq.map((item) => (
-                  <div key={item.question}>
-                    <h3 className="font-display text-lg font-semibold text-white">
+                  <div key={item.question} className="rounded-2xl border border-line bg-white p-4">
+                    <h3 className="font-display text-lg font-semibold text-ink">
                       {item.question}
                     </h3>
                     <p className="mt-2">{item.answer}</p>
@@ -168,27 +170,27 @@ export default function HowToGuidePage({ guide }: HowToGuidePageProps) {
           )}
         </div>
 
-        <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col items-stretch gap-4 sm:flex-row sm:items-center">
           <DownloadButton label={guide.ctaLabel} />
           <Link
             href="/"
             className="text-sm font-semibold text-accent underline-offset-4 hover:underline"
           >
-            Back to BetAA Game homepage →
+            Back to VH777 homepage →
           </Link>
         </div>
 
         {related.length > 0 && (
-          <aside className="mt-14 border-t border-white/10 pt-10">
-            <h2 className="font-display text-2xl font-bold text-accent">
+          <aside className="mt-12 border-t border-line pt-8">
+            <h2 className="font-display text-2xl font-bold text-ink">
               Related {BRAND} how-to pages
             </h2>
-            <ul className="mt-5 space-y-3">
+            <ul className="mt-4 space-y-3">
               {related.map((item) => (
                 <li key={item.slug}>
                   <Link
                     href={item.path}
-                    className="font-semibold text-white hover:text-accent"
+                    className="font-semibold text-accent hover:underline"
                   >
                     {item.h1}
                   </Link>

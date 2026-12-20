@@ -17,9 +17,9 @@ export default function ScrollToTop() {
   return (
     <button
       type="button"
-      aria-label="Back to homepage top"
-      title="Back to homepage"
-      className="fixed bottom-24 right-4 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-accent/30 bg-secondary/55 text-accent/90 shadow-xl backdrop-blur-sm transition hover:bg-secondary/80 hover:text-accent md:bottom-8 md:right-6"
+      aria-label="Back to top"
+      title="Back to top"
+      className="fixed bottom-24 right-4 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white text-accent shadow-card md:bottom-8 md:right-6"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
     >
       <svg
